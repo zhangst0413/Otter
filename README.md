@@ -1,6 +1,10 @@
-# Otter
+<p align="center">
+  <picture>
+    <img src="src/images/Otter_logo.png" alt="Otter logo" width="140">
+  </picture>
+</p>
 
-Otter 是一个 AI 演示与练习网站
+<h3 align="center">Otter 是一个 AI 知识汇总项目</h3>
 
 
 启动：`mdbook serve --open`

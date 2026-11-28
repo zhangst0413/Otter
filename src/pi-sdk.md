@@ -23,14 +23,22 @@ pi的模型供应商主要是云厂商和llama.cpp，我们还可以自定义模
 {
   "providers": {
     "local": {
-      "baseUrl": "http://localhost:8000/v1",
+      "baseUrl": "http://localhost:9931/v1",
       "api": "openai-completions",
-      "apiKey": "your_api_key",
-      "models": [{ "id": "your_model_id" }]
+      "apiKey": "my_api_key",
+      "models": [
+        {
+          "id": "local_model",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 65536,
+          "maxTokens": 32768
+        }
+      ]
     }
   }
 }
-
 ```
 
 ## 在代码中使用pi
