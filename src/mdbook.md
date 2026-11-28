@@ -8,20 +8,20 @@
 
 初始化项目： 
 
-```powershell
+```bash
 mdbook init my-first-book
 ```
 
 启动项目：
 
-```powershell
+```bash
 cd my-first-book
 mdbook serve --open
 ```
 
 构建并发布：
 
-```powershell
+```bash
 mdbook build
 ```
 

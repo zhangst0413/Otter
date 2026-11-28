@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
-    <source srcset="src/images/Otter_logo.webp" type="image/webp">
+    <source
+      srcset="src/images/Otter_logo-140.webp 140w, src/images/Otter_logo-280.webp 280w, src/images/Otter_logo.webp 420w"
+      sizes="140px" type="image/webp">
     <img src="src/images/Otter_logo.png" alt="Otter logo" width="140" height="150">
   </picture>
 </p>
@@ -10,5 +12,8 @@
 
 启动：`mdbook serve --open`
 
-构建：执行`mdbook build`，然后将book目录下的文件部署即可
+构建：`mdbook build && python3 scripts/postbuild.py`，然后将 book 目录下的文件部署即可。
+（`scripts/postbuild.py` 会把 mdBook 内嵌的 highlight.js 换成精简版并给脚本加 `defer`；
+GitHub Actions 已自动执行这两步，见 `.github/workflows/deploy.yml`。
+注意：`mdbook serve` 不会执行后处理，本地预览到的仍是未优化版本。）
 

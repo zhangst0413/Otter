@@ -20,7 +20,7 @@
 
 ## Inkling-2-Mini
 
-```powershell
+```bash
 llama-b12823-bin-win-vulkan-x64/llama-server `
   -m Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf `
   -ngl 99 -np 1 -fa on -t 8 --reasoning-effort medium `
@@ -30,7 +30,7 @@ llama-b12823-bin-win-vulkan-x64/llama-server `
 
 ## Qwen3.8-27B
 
-```powershell
+```bash
 llama-b12823-bin-win-vulkan-x64/llama-server `
   -m Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf `
   -ngl 99 -ngld 99 -np 1 -fa on -t 8 --reasoning-effort medium `
@@ -62,7 +62,7 @@ llama-b11382-bin-ubuntu-vulkan-x64/llama-b11382/llama-server \
 
 ## DeepSeek-V4.1-Flash
 
-```powershell
+```bash
 llama-b12014-bin-win-cpu-x64/llama-server `
 -m DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-00001-of-00006.gguf `
 -np 1 -c 32768 -b 2048 -ub 1024 -t 16 `
@@ -71,7 +71,7 @@ llama-b12014-bin-win-cpu-x64/llama-server `
 
 ## clef
 
-```powershell
+```bash
 llama-b11869-bin-win-vulkan-x64/llama-server `
 -m Cloudflare_clef-IQ4_XS.gguf `
 -mm mmproj-Cloudflare_clef-bf16.gguf

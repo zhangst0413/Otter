@@ -39,6 +39,11 @@ jobs:
       - name: Build
         run: mdbook build
 
+      # 用精简版 highlight.js 替换 mdBook 内嵌的全量包（48 语言 -> 11 语言）,
+      # 并给外部脚本加 defer。详见 scripts/postbuild.py
+      - name: Optimize build output
+        run: python3 scripts/postbuild.py
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

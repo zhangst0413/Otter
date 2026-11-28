@@ -4,7 +4,7 @@
 
 安装pi：
 
-```powershell
+```bash
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
@@ -12,7 +12,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 pi还依赖fd和ripgrep，它们能提升文件和代码块的查找速度。若你在启动pi后，在终端提示fd和ripgrep安装失败，可执行如下命令安装：
 
-```powershell
+```bash
 winget install -e --id sharkdp.fd
 winget install BurntSushi.ripgrep.MSVC
 ```
@@ -45,7 +45,7 @@ pi的模型供应商主要是云厂商和llama.cpp，我们还可以自定义模
 
 安装：
 
-```powershell
+```bash
 npm install @earendil-works/pi-coding-agent
 ```
 

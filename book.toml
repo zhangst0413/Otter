@@ -6,3 +6,4 @@ language = "zh"
 
 [output.html]
 git-repository-url = "https://github.com/zhangst0413/Otter"
+additional-css = ["custom.css"]
