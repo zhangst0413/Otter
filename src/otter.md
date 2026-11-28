@@ -1,6 +1,7 @@
 <p align="center">
   <picture>
-    <img src="images/Otter_logo.png" alt="Otter logo" width="140">
+    <source srcset="images/Otter_logo.webp" type="image/webp">
+    <img src="images/Otter_logo.png" alt="Otter logo" width="140" height="150">
   </picture>
 </p>
 
