@@ -17,7 +17,7 @@ winget install -e --id sharkdp.fd
 winget install BurntSushi.ripgrep.MSVC
 ```
 
-pi的模型供应商主要是云厂商和llama.cpp，我们还可以自定义模型和供应商，在 `C:\Users\<用户名>\.pi\agent\models.json` 添加如下类似配置：
+pi的模型供应商主要是云厂商和llama.cpp router，我们还可以自定义模型和供应商，在 `C:\Users\<用户名>\.pi\agent\models.json` 添加如下类似配置：
 
 ```json
 {

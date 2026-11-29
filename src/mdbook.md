@@ -84,3 +84,12 @@ jobs:
 
 
 然后在仓库的 `Settings` -> `Pages` 将部署分支设置为 `gh-pages`，部署目录为根目录，然后保存即可，等待一段时间后就会自动部署
+
+
+## 性能优化
+
+mdbook默认会使用一些国内较难访问的字体，这会导致网页访问变慢，可参考 [custom.css](https://github.com/zhangst0413/Otter/blob/main/custom.css) 和 [book.toml](https://github.com/zhangst0413/Otter/blob/main/book.toml) 修改字体
+
+图片也是影响性能的一部分，可使用较低分辨率的图片，并将格式转换为webp。还可考虑裁剪一部分像素，例如裁剪四周得到圆角
+
+代码高亮的js依赖文件默认支持很多种编程语法高亮，但我们一般只用到其中几种，所以可考虑移除大部分语法高亮，可参考 [scripts\build_hljs.js](https://github.com/zhangst0413/Otter/blob/main/scripts/build_hljs.js)、[scripts\postbuild.py](https://github.com/zhangst0413/Otter/blob/main/scripts/postbuild.py) 和 [.github\workflows\deploy.yml](https://github.com/zhangst0413/Otter/blob/main/.github/workflows/deploy.yml)
