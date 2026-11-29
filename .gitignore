@@ -2,3 +2,9 @@ book
 node_modules/
 llama-*-bin-win-vulkan-x64/
 *.gguf
+package-lock.json
+.venv/
+.agents/
+skills-lock.json
+uv.lock
+__pycache__/

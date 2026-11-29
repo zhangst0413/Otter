@@ -9,7 +9,7 @@
 
 <p align="center">
   <sub>
-    🌐 <a href="https://zhangst0413.github.io/Otter/">官方网站</a>
+    🌐 <a href="https://zhangst0413.github.io/Otter/">官网</a>
     &nbsp;·&nbsp;
     📺 <a href="https://space.bilibili.com/28606893">B 站</a>
   </sub>
@@ -24,8 +24,8 @@
 
 | 图标 | 含义 | 链接 |
 | --- | --- | --- |
-| 🌐 蓝色地球 | **官方网站**：也就是本站，内容最全、持续更新 | <https://zhangst0413.github.io/Otter/> |
-| 📺 小电视 | **B 站**：视频教程与项目更新动态 | <https://space.bilibili.com/28606893> |
+| 🌐 | **官网**：也就是本站，内容最全、持续更新 | <https://zhangst0413.github.io/Otter/> |
+| 📺 | **B 站**：视频教程与项目更新动态 | <https://space.bilibili.com/28606893> |
 
 ## 官网的启动与构建
 
