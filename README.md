@@ -31,8 +31,6 @@
 
 启动：`mdbook serve --open`
 
-构建：`mdbook build && python3 scripts/postbuild.py`，然后将 book 目录下的文件部署即可。
-（`scripts/postbuild.py` 会把 mdBook 内嵌的 highlight.js 换成精简版并给脚本加 `defer`；
-GitHub Actions 已自动执行这两步，见 `.github/workflows/deploy.yml`。
-注意：`mdbook serve` 不会执行后处理，本地预览到的仍是未优化版本。）
+构建：`mdbook build`，然后将 book 目录下的文件部署即可
+（GitHub Actions 会自动构建并部署，见 `.github/workflows/deploy.yml`。）
 
