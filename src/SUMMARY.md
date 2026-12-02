@@ -9,3 +9,5 @@
 - [playwright](./playwright.md)
 - [pyautogui](./pyautogui.md)
 - [python](./python.md)
+- [transformers](./transformers.md)
+- [sklearn](./sklearn.md)

@@ -88,6 +88,4 @@ jobs:
 
 ## 性能优化
 
-mdbook默认会使用一些国内较难访问的字体，这会导致网页访问变慢，可参考 [custom.css](https://github.com/zhangst0413/Otter/blob/main/custom.css) 和 [book.toml](https://github.com/zhangst0413/Otter/blob/main/book.toml) 修改字体
-
-图片也是影响性能的一部分，可使用较低分辨率的图片，并将格式转换为webp。还可考虑裁剪一部分像素，例如裁剪四周得到圆角
+图片是影响性能的一部分原因，可使用较低分辨率的图片，并将格式转换为webp。还可考虑裁剪一部分像素，例如裁剪四周得到圆角

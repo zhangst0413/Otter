@@ -47,3 +47,24 @@ explicit = true
 在vs code中安装ty插件：在插件中搜索ty，安装Astral公司开发的插件
 
 可对项目进行类型检查：`uv run ty check`
+
+
+## pyinstaller和nuitka
+
+pyinstaller打包速度快，但性能和安全性一般，而nuitka则反之。另外打包还分为单文件打包和文件夹打包，一般推荐文件夹格式，因为避免了解压，性能更好。最后如果你的代码对于安全性和环境要求不高，甚至不需要打包，直接在目标机器同步环境即可，或拷贝python环境
+
+```bash
+uv run pyinstaller -w -i NONE -F main.py
+```
+
+```bash
+uv run nuitka `
+--mode=onefile `
+--enable-plugin=pyside6 `
+--windows-console-mode=disable `
+--include-windows-runtime-dlls=yes `
+--remove-output `
+--output-filename=myapp `
+main.py
+```
+
