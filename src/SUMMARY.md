@@ -11,3 +11,4 @@
 - [python](./python.md)
 - [transformers](./transformers.md)
 - [sklearn](./sklearn.md)
+- [rust](./rust.md)
