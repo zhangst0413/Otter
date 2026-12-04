@@ -17,56 +17,17 @@
 ```
 
 
-
-## Inkling-2-Mini
-
-```bash
-llama-b12823-bin-win-vulkan-x64/llama-server `
-  -m Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf `
-  -ngl 99 -np 1 -fa on -t 8 --reasoning-effort medium `
-  -c 65536 -b 4096 -ub 2048 -ctk q8_0 -ctv q8_0 `
-  --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0
-```
-
-## Qwen3.8-27B
+## qwen4-35b-a3b
 
 ```bash
-llama-b12823-bin-win-vulkan-x64/llama-server `
-  -m Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf `
-  -ngl 99 -ngld 99 -np 1 -fa on -t 8 --reasoning-effort medium `
-  -c 65536 -b 4096 -ub 2048 -ctk q8_0 -ctv q8_0 `
-  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 `
-  --spec-type draft-mtp --spec-draft-n-max 2
-```
-
-## qwen3.8-flash-next
-
-```bash
-llama-b11382-bin-ubuntu-vulkan-x64/llama-b11382/llama-server \
--m Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf \
---jinja \
--c 32768 \
--ub 512 \
--np 1 \
--fa on \
--ctk q8_0 \
--ctv q8_0 \
---temp 0.6 \
---top-p 0.95 \
---top-k 20 \
---min-p 0.0 \
---presence-penalty 0.0 \
---repeat-penalty 1.0 \
--lm mmap --lazy-mode on
-```
-
-## DeepSeek-V4.1-Flash
-
-```bash
-llama-b12014-bin-win-cpu-x64/llama-server `
--m DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-00001-of-00006.gguf `
--np 1 -c 32768 -b 2048 -ub 1024 -t 16 `
--lm mmap --lazy-mode on
+llama-b12977-bin-win-vulkan-x64/llama-server `
+    -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf `
+    --spec-type draft-mtp --spec-draft-n-max 2 `
+    --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU `
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.01 `
+    --presence-penalty 1.5 --repeat-penalty 1.0 `
+    -np 1 -fa on -t 8 --reasoning-effort high `
+    -c 131072 -b 4096 -ub 2048
 ```
 
 ## clef
