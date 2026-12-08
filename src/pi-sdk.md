@@ -8,7 +8,7 @@
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
-使用：在目标目录下执行`pi`并回车即可启动（或使用 `pi -c` 运行最近一条会话），然后输入`/login`添加模型供应商。另外可使用`/model`切换模型，使用`/thinking`切换思考强度
+使用：在目标目录下执行`pi`并回车即可启动（或使用 `pi -r` 查看并切换到历史会话），然后输入`/login`添加模型供应商。另外可使用`/model`切换模型，使用`/thinking`切换思考强度
 
 pi还依赖fd和ripgrep，它们能提升文件和代码块的查找速度。若你在启动pi后，在终端提示fd和ripgrep安装失败，可执行如下命令安装：
 

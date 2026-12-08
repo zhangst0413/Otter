@@ -1,6 +1,8 @@
 book
 node_modules/
 llama-*-bin-win-vulkan-x64/
+llama-*-windows-rocm-gfx110X-x64/
+llama-*-bin-win-cpu-x64/
 *.gguf
 package-lock.json
 .venv/
