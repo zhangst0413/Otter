@@ -1,0 +1,2394 @@
+<!DOCTYPE HTML>
+<html lang="zh" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Otter</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Otter 是一个 AI 知识汇总项目">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-600852ad.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-7f611f06.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Otter</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/zhangst0413/Otter" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="otter"><a href="#otter" class="header">otter</a></h1>
+<p align="center">
+  <picture>
+    <source srcset="images/Otter_logo-280.webp 280w" sizes="140px" type="image/webp">
+    <img src="images/Otter_logo-280.webp" alt="Otter logo" width="140" height="150">
+  </picture>
+</p>
+
+<p align="center">
+  <sub>
+    🌐 <a href="https://zhangst0413.github.io/Otter/">官网</a>
+     · 
+    📺 <a href="https://space.bilibili.com/28606893">B 站</a>
+  </sub>
+</p>
+
+<h3 align="center">Otter 是一个 AI 知识汇总项目</h3>
+
+<h2 id="官方链接"><a class="header" href="#官方链接">官方链接</a></h2>
+<p>页首 logo 下方的两个小图标是官方入口，点击即可访问：</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>图标</th><th>含义</th><th>链接</th></tr>
+</thead>
+<tbody>
+<tr><td>🌐</td><td><strong>官网</strong>：也就是本站，内容最全、持续更新</td><td><a href="https://zhangst0413.github.io/Otter/">https://zhangst0413.github.io/Otter/</a></td></tr>
+<tr><td>📺</td><td><strong>B 站</strong>：视频教程与项目更新动态</td><td><a href="https://space.bilibili.com/28606893">https://space.bilibili.com/28606893</a></td></tr>
+</tbody>
+</table>
+</div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="mdbook"><a class="header" href="#mdbook">mdbook</a></h1>
+<p><a href="https://rust-lang.github.io/mdBook/index.html">mdbook</a>是rust官方出品的类gitbook项目，它可以从 Markdown 文件创建书籍</p>
+<h2 id="mdbook的安装与使用"><a class="header" href="#mdbook的安装与使用">mdbook的安装与使用</a></h2>
+<p>安装：在<a href="https://github.com/rust-lang/mdBook/releases">发布页</a>下载当前系统对应的二进制文件，然后将二进制文件所在目录添加到环境变量</p>
+<p>初始化项目：</p>
+<pre><code class="language-bash">mdbook init my-first-book
+</code></pre>
+<p>启动项目：</p>
+<pre><code class="language-bash">cd my-first-book
+mdbook serve --open
+</code></pre>
+<p>构建并发布：</p>
+<pre><code class="language-bash">mdbook build
+</code></pre>
+<p>然后将book目录下的文件部署即可</p>
+<h2 id="mdbook的部署"><a class="header" href="#mdbook的部署">mdbook的部署</a></h2>
+<p>可创建<code>.github\workflows\deploy.yml</code>文件并推送到远程分支</p>
+<pre><code class="language-yml">name: Deploy mdBook to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main          # 只有推送到 main 分支才触发
+    paths-ignore:     # 纯文档/协议类改动不必重新部署站点
+      - 'LICENSE'
+      - 'README.md'
+      - '.gitignore'
+      - 'book/**'     # book/ 已在 .gitignore 中，此处为防御性忽略
+
+# 连推多次时取消排队中的旧任务，避免 gh-pages 被交错写入
+concurrency:
+  group: deploy-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # 必须：允许 Actions 向仓库写入（gh-pages 分支）
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false   # book/ 是被忽略的构建产物而非 submodule，显式关闭更稳妥
+
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "0.5.4"   # 与本地 mdbook --version 对齐，保证 CI 产物一致
+
+      - name: Show mdBook version
+        run: mdbook --version
+
+      - name: Build
+        run: mdbook build
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./book        # 只发布构建产物，勿把整个仓库推到 gh-pages
+          force_orphan: true         # 每次单提交覆盖 gh-pages，历史干净、不会残留旧源码
+          # cname: docs.example.com  # 若启用自定义域名再打开（同时保留仓库内 CNAME 文件）
+</code></pre>
+<p>然后在仓库的 <code>Settings</code> -&gt; <code>Pages</code> 将部署分支设置为 <code>gh-pages</code>，部署目录为根目录，然后保存即可，等待一段时间后就会自动部署</p>
+<h2 id="性能优化"><a class="header" href="#性能优化">性能优化</a></h2>
+<p>图片是影响性能的一部分原因，可使用较低分辨率的图片，并将格式转换为webp。还可考虑裁剪一部分像素，例如裁剪四周得到圆角</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="pi-sdk"><a class="header" href="#pi-sdk">pi-sdk</a></h1>
+<h2 id="在终端中使用pi"><a class="header" href="#在终端中使用pi">在终端中使用pi</a></h2>
+<p>安装pi：</p>
+<pre><code class="language-bash">npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+</code></pre>
+<p>使用：在目标目录下执行<code>pi</code>并回车即可启动（或使用 <code>pi -r</code> 查看并切换到历史会话），然后输入<code>/login</code>添加模型供应商。另外可使用<code>/model</code>切换模型，使用<code>/thinking</code>切换思考强度</p>
+<p>pi还依赖fd和ripgrep，它们能提升文件和代码块的查找速度。若你在启动pi后，在终端提示fd和ripgrep安装失败，可执行如下命令安装：</p>
+<pre><code class="language-bash">winget install -e --id sharkdp.fd
+winget install BurntSushi.ripgrep.MSVC
+</code></pre>
+<p>pi的模型供应商主要是云厂商和llama.cpp router，我们还可以自定义模型和供应商，在 <code>C:\Users\&lt;用户名&gt;\.pi\agent\models.json</code> 添加如下类似配置：</p>
+<pre><code class="language-json">{
+  "providers": {
+    "local": {
+      "baseUrl": "http://localhost:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "my_api_key",
+      "models": [
+        {
+          "id": "local_model",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 65536,
+          "maxTokens": 32768
+        }
+      ]
+    }
+  }
+}
+</code></pre>
+<h2 id="在代码中使用pi"><a class="header" href="#在代码中使用pi">在代码中使用pi</a></h2>
+<p>安装：</p>
+<pre><code class="language-bash">npm install @earendil-works/pi-coding-agent
+</code></pre>
+<h3 id="使用默认配置对话"><a class="header" href="#使用默认配置对话">使用默认配置对话</a></h3>
+<pre><code class="language-ts">import { createAgentSession } from "@earendil-works/pi-coding-agent";
+
+const { session } = await createAgentSession();
+
+const unsubscribe = session.subscribe((event) =&gt; {
+    if (event.type === "message_update" &amp;&amp; event.assistantMessageEvent.type === "text_delta") {
+        process.stdout.write(event.assistantMessageEvent.delta);
+    }
+});
+
+try {
+    await session.prompt("当前文件夹下有哪些文件");
+    console.log();
+
+    session.state.messages
+        .filter((msg) =&gt; msg.role !== "system")
+        .forEach((msg) =&gt; {
+            console.log(msg);
+        });
+} finally {
+    unsubscribe();
+    session.dispose();
+}
+</code></pre>
+<h3 id="自定义模型和思考强度"><a class="header" href="#自定义模型和思考强度">自定义模型和思考强度</a></h3>
+<pre><code class="language-ts">import { createAgentSession, ModelRuntime } from "@earendil-works/pi-coding-agent";
+
+const modelRuntime = await ModelRuntime.create();
+
+const deeps = modelRuntime.getModel("opencode-go", "deepseek-v4.1-flash");
+if (!deeps) {
+    throw new Error("未找到模型: opencode-go/deepseek-v4.1-flash");
+}
+console.log(`找到模型: ${deeps.provider}/${deeps.id}`);
+
+const { session } = await createAgentSession({
+    model: deeps,
+    thinkingLevel: "high",
+    modelRuntime,
+});
+
+const unsubscribe = session.subscribe((event) =&gt; {
+    if (event.type === "message_update" &amp;&amp; event.assistantMessageEvent.type === "text_delta") {
+        process.stdout.write(event.assistantMessageEvent.delta);
+    }
+});
+
+try {
+    await session.prompt("用一句话打个招呼");
+    console.log();
+} finally {
+    unsubscribe();
+    session.dispose();
+}
+</code></pre>
+<h3 id="追加系统提示词"><a class="header" href="#追加系统提示词">追加系统提示词</a></h3>
+<pre><code class="language-ts">import {
+    createAgentSession,
+    DefaultResourceLoader,
+    getAgentDir,
+    SessionManager,
+} from "@earendil-works/pi-coding-agent";
+
+const cwd = process.cwd();
+const agentDir = getAgentDir();
+
+const loader = new DefaultResourceLoader({
+    cwd,
+    agentDir,
+    appendSystemPromptOverride: (base) =&gt; [
+        ...base,
+        "## 附加说明\n- 永远保持简洁\n- 列出事项时用项目符号",
+    ],
+});
+await loader.reload();
+
+// 与前面的示例不同，当前仅将会话存储到内存，不持久化到磁盘
+const { session } = await createAgentSession({
+    resourceLoader: loader,
+    sessionManager: SessionManager.inMemory(),
+});
+
+const unsubscribe = session.subscribe((event) =&gt; {
+    if (event.type === "message_update" &amp;&amp; event.assistantMessageEvent.type === "text_delta") {
+        process.stdout.write(event.assistantMessageEvent.delta);
+    }
+});
+
+try {
+    console.log("=== 追加系统提示词示例 ===");
+    await session.prompt("列出 TypeScript 的 3 个好处");
+    console.log();
+} finally {
+    unsubscribe();
+    session.dispose();
+}
+</code></pre>
+<h3 id="工具和工作目录"><a class="header" href="#工具和工作目录">工具和工作目录</a></h3>
+<pre><code class="language-ts">import { createAgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
+
+// 只读模式（不启用 edit / write，模型无法修改文件）
+const { session: readOnlySession } = await createAgentSession({
+    tools: ["read", "grep", "find", "ls"],
+    sessionManager: SessionManager.inMemory(),
+});
+console.log("已创建只读会话（read/grep/find/ls）");
+readOnlySession.dispose();
+
+// 自选工具组合（这里只给 read + bash + grep）
+const { session: customToolsSession } = await createAgentSession({
+    tools: ["read", "bash", "grep"],
+    sessionManager: SessionManager.inMemory(),
+});
+console.log("已创建自定义工具组合的会话（read/bash/grep）");
+customToolsSession.dispose();
+
+// 指定自定义工作目录
+const customCwd = "./"; // 注意：须为已存在的目录，否则工具调用会失败
+const { session: customCwdSession } = await createAgentSession({
+    cwd: customCwd,
+    tools: ["read", "bash", "edit", "write"], // 默认的四个内置工具，可读写文件
+    sessionManager: SessionManager.inMemory(customCwd),
+});
+console.log("已创建使用自定义工作目录的会话");
+customCwdSession.dispose();
+
+// 或者：在自定义工作目录下只启用特定工具
+const { session: specificToolsSession } = await createAgentSession({
+    cwd: customCwd,
+    tools: ["read", "bash", "grep"],
+    sessionManager: SessionManager.inMemory(customCwd),
+});
+console.log("已创建「自定义工作目录 + 指定工具」的会话");
+specificToolsSession.dispose();
+</code></pre>
+<h3 id="修改api-key和模型配置文件路径"><a class="header" href="#修改api-key和模型配置文件路径">修改api key和模型配置文件路径</a></h3>
+<pre><code class="language-ts">import { createAgentSession, ModelRuntime, SessionManager } from "@earendil-works/pi-coding-agent";
+
+const customRuntime = await ModelRuntime.create({
+    authPath: "C:/Users/18664/.pi/agent/auth.json",
+    modelsPath: "C:/Users/18664/.pi/agent/models.json",
+});
+const { session: customAuthSession } = await createAgentSession({
+    sessionManager: SessionManager.inMemory(),
+    modelRuntime: customRuntime,
+});
+console.log("使用自定义认证和模型位置的会话");
+customAuthSession.dispose();
+</code></pre>
+<h3 id="会话管理"><a class="header" href="#会话管理">会话管理</a></h3>
+<pre><code class="language-ts">import { createAgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
+
+// 内存中（无持久化）
+const { session: inMemory } = await createAgentSession({
+    sessionManager: SessionManager.inMemory(),
+});
+console.log("内存会话:", inMemory.sessionFile ?? "(none)");
+inMemory.dispose();
+
+// 新的持久化会话
+const { session: newSession } = await createAgentSession({
+    sessionManager: SessionManager.create(process.cwd()),
+});
+console.log("新会话文件:", newSession.sessionFile);
+newSession.dispose();
+
+// 继续最近的会话（如果没有则创建新的）
+const { session: continued, modelFallbackMessage } = await createAgentSession({
+    sessionManager: SessionManager.continueRecent(process.cwd()),
+});
+if (modelFallbackMessage) console.log("Note:", modelFallbackMessage);
+console.log("继续最近的会话:", continued.sessionFile);
+continued.dispose();
+
+// 列出并打开特定会话
+const sessions = await SessionManager.list(process.cwd());
+console.log(`\nFound ${sessions.length} sessions:`);
+for (const info of sessions.slice(0, 3)) {
+    console.log(`  ${info.id.slice(0, 8)}... - "${info.firstMessage.slice(0, 30)}..."`);
+}
+
+if (sessions.length &gt; 0) {
+    const { session: opened } = await createAgentSession({
+        sessionManager: SessionManager.open(sessions[0].path),
+    });
+    console.log(`\nOpened: ${opened.sessionId}`);
+    opened.dispose();
+}
+
+// 自定义会话目录（无当前工作目录编码）
+// const customDir = "/path/to/my-sessions";
+// const { session } = await createAgentSession({
+//   sessionManager: SessionManager.create(process.cwd(), customDir),
+// });
+// SessionManager.list(process.cwd(), customDir);
+// SessionManager.continueRecent(process.cwd(), customDir);
+</code></pre>
+<h2 id="使用deepagents实现pi"><a class="header" href="#使用deepagents实现pi">使用deepagents实现pi</a></h2>
+<p>先给你的harness添加deepagents技能：</p>
+<pre><code class="language-text">Install LangChain Skills for my coding agent so it can perform better on LangChain, LangGraph, and Deep Agents tasks.
+
+Use the Agent Skills installer from [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills):
+
+```bash
+npx skills add langchain-ai/langchain-skills --skill '*' --yes
+```
+
+If I ask for a global install instead, use:
+
+```bash
+npx skills add langchain-ai/langchain-skills --skill '*' --yes --global
+```
+
+Detect which agent or editor I am using. If I use Claude Code and prefer the plugin path, follow the marketplace install from that repository README (`/plugin marketplace add` then `/plugin install`). Do not invent alternate skill package names or install URLs. After installing, confirm the skills are available to the agent.
+</code></pre>
+<p>如下是使用deepagents构建类似pi的代码：</p>
+<pre><code class="language-py">"""用 Deep Agents 复刻 pi 的极简 coding harness。
+
+对标 pi 的三件事：
+1. 工具集：ls / read_file / write_file / edit_file / glob / grep / execute（Deep Agents 内置）
+2. 流式输出：边生成边打印，并显示工具调用与结果
+3. 会话：同一个 thread_id 内多轮对话共享上下文，且持久化到 SQLite
+
+上下文策略：按模型上下文窗口的比例触发压缩（默认 80%，只保留最近 10%），
+压缩前的历史会由 middleware 落盘到 `/conversation_history/{session}.md`。
+
+用法：
+    uv run python deepagents_pi.py "当前目录下有哪些文件"
+    uv run python deepagents_pi.py                  # 交互模式，Ctrl-C / /exit 退出
+    uv run python deepagents_pi.py --compact-at 0.9 --new
+    uv run python deepagents_pi.py --db ./sessions.db --session demo
+
+默认模型走 pi 的 opencode-go 供应商：直接复用 pi 的模型配置和登录凭证。
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import uuid
+from pathlib import Path
+
+from deepagents import create_deep_agent
+from deepagents.backends import LocalShellBackend
+from deepagents.middleware.summarization import SummarizationMiddleware
+from langchain.chat_models import init_chat_model
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import AIMessage, ToolMessage
+from langchain_openai import ChatOpenAI
+from langgraph.checkpoint.sqlite import SqliteSaver
+
+PI_AGENT_DIR = Path.home() / ".pi" / "agent"
+
+# 中文 Windows 默认 GBK：deepagents 读 ripgrep 输出时会解码失败或产生孤立代理字符，
+# 导致请求序列化报错。所以先以 UTF-8 模式（-X utf8）重启一次自己。
+# Windows 上不能用 os.execv：它是“spawn 子进程后父进程立即退出”，shell 会先拿到提示符，
+# 输出变成事后追加（看起来就像不流式）。用 subprocess 等子进程结束即可。
+if not sys.flags.utf8_mode:
+    argv = [sys.executable, "-u", "-X", "utf8", *sys.argv]
+    if os.name == "nt":
+        try:
+            sys.exit(subprocess.call(argv))
+        except KeyboardInterrupt:  # Ctrl-C 会同时发给父子进程，安静退出
+            sys.exit(130)
+    os.execv(sys.executable, argv)
+
+# 即使被管道/重定向包裹（如 PowerShell 的 |、&gt;），也保证每段输出立刻落盘
+sys.stdout.reconfigure(line_buffering=True, write_through=True)
+
+SYSTEM_PROMPT = """你是一个在 {cwd} 下工作的 coding agent。
+
+- 文件工具里的 `/` 就是项目根目录，例如 `/src/main.py`
+- 先读代码再动手；改完自己跑命令或测试验证
+- 回复保持简洁，不要复述工具输出
+"""
+
+
+def make_model(spec: str) -&gt; BaseChatModel:
+    """`opencode-go:&lt;id&gt;` 复用 pi 的配置与凭证；其它走 LangChain 的 provider:model。"""
+    if not spec.startswith("opencode-go:"):
+        return init_chat_model(spec)
+
+    provider, model_id = spec.split(":", 1)
+    models = json.loads((PI_AGENT_DIR / "models-store.json").read_text("utf-8"))[
+        provider
+    ]["models"]
+    info = next(m for m in models if m["id"] == model_id)
+    api_key = json.loads((PI_AGENT_DIR / "auth.json").read_text("utf-8"))[provider][
+        "key"
+    ]
+    return ChatOpenAI(
+        model=model_id,
+        base_url=info["baseUrl"],
+        api_key=api_key,
+        # 声明上下文窗口，压缩中间件才能按比例算阈值
+        profile={
+            "max_input_tokens": info["contextWindow"],
+            "max_output_tokens": info["maxTokens"],
+        },
+        # pi 会带这两个头：session 用于路由与计费，client 用于归因
+        default_headers={
+            "x-opencode-session": uuid.uuid4().hex,
+            "x-opencode-client": "pi",
+        },
+    )
+
+
+def build(cwd: str, model: BaseChatModel, db: str, compact_at: float):
+    """组装 agent：内置工具 + 限制在 cwd 的文件/shell 后端 + SQLite 会话 + 压缩策略。"""
+    backend = LocalShellBackend(root_dir=cwd, inherit_env=True, timeout=120)
+    # 与内置 SummarizationMiddleware 同名，会被 create_deep_agent 按名字替换
+    compact = SummarizationMiddleware(
+        model=model,
+        backend=backend,
+        trigger=("fraction", compact_at),  # 用到窗口的 80% 就开始压缩
+        keep=("fraction", 0.1),  # 压缩后只保留最近 10% 的原文
+        # 先裁剪旧 write/edit 的大参数，常常能直接省下空间、免于总结
+        truncate_args_settings={
+            "trigger": ("fraction", compact_at),
+            "keep": ("fraction", 0.1),
+        },
+    )
+    return create_deep_agent(
+        model=model,
+        system_prompt=SYSTEM_PROMPT.format(cwd=cwd),
+        backend=backend,
+        middleware=[compact],
+        checkpointer=SqliteSaver(sqlite3.connect(db, check_same_thread=False)),
+    )
+
+
+def text_of(chunk: AIMessage) -&gt; str:
+    """响应文本，兼容 str 与 content-block 两种形态（流式模型给 AIMessageChunk）。"""
+    if isinstance(chunk.content, str):
+        return chunk.content
+    return "".join(
+        block.get("text", "")
+        for block in chunk.content
+        if isinstance(block, dict) and block.get("type") in ("text", "text_delta")
+    )
+
+
+def preview(value: object, limit: int = 120) -&gt; str:
+    text = " ".join(str(value).split())
+    return text if len(text) &lt;= limit else f"{text[:limit]}…"
+
+
+def turn(agent, prompt: str, config: dict) -&gt; None:
+    """跑一轮：messages 流打印 token，updates 流打印工具调用。"""
+    events = agent.stream(
+        {"messages": [{"role": "user", "content": prompt}]},
+        config,
+        stream_mode=["messages", "updates"],
+    )
+    for mode, payload in events:
+        if mode == "messages":
+            chunk, _meta = payload
+            if isinstance(chunk, AIMessage) and (delta := text_of(chunk)):
+                sys.stdout.write(delta)
+                sys.stdout.flush()
+            continue
+        for update in payload.values() if isinstance(payload, dict) else ():
+            for msg in (
+                (update or {}).get("messages", []) if isinstance(update, dict) else ()
+            ):
+                if isinstance(msg, ToolMessage):
+                    print(f"\n[result] {msg.name}: {preview(msg.content)}")
+                elif isinstance(msg, AIMessage) and msg.tool_calls:
+                    for call in msg.tool_calls:
+                        print(f"\n[tool] {call['name']}({preview(call.get('args'))})")
+    print()
+
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description="Deep Agents 版极简 coding harness")
+    parser.add_argument("prompt", nargs="*", help="一次性提问；省略则进入交互模式")
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("DEEPAGENT_MODEL", "opencode-go:deepseek-v4.1-flash"),
+        help="provider:model，例如 opencode-go:deepseek-v4.1-flash、google_genai:gemini-2.5-pro",
+    )
+    parser.add_argument(
+        "--cwd", default=os.getcwd(), help="工作目录（本次对话的项目根）"
+    )
+    parser.add_argument(
+        "--db",
+        default=str(Path.home() / ".deepagents" / "sessions.db"),
+        help="SQLite 会话库路径（默认 ~/.deepagents/sessions.db）",
+    )
+    parser.add_argument(
+        "--compact-at",
+        type=float,
+        default=0.8,
+        help="上下文用到窗口的多少比例时开始压缩，0~1（默认 0.8）",
+    )
+    parser.add_argument("--session", help="会话 ID；默认按 cwd 复用同一个会话")
+    parser.add_argument("--new", action="store_true", help="强制开新会话")
+    args = parser.parse_args()
+
+    if not 0 &lt; args.compact_at &lt;= 1:
+        parser.error("--compact-at 需在 (0, 1] 之间")
+
+    cwd, db = os.path.abspath(args.cwd), os.path.abspath(args.db)
+    Path(db).parent.mkdir(parents=True, exist_ok=True)
+
+    model = make_model(args.model)
+    agent = build(cwd, model, db, args.compact_at)
+    session = args.session or (
+        uuid.uuid4().hex if args.new else hashlib.sha1(cwd.encode()).hexdigest()[:12]
+    )
+    config = {"configurable": {"thread_id": session}, "recursion_limit": 100}
+    resumed = bool(agent.get_state(config).values.get("messages"))
+
+    limit = (model.profile or {}).get("max_input_tokens")
+    threshold = f"，压缩阈值 {int(limit * args.compact_at):,} tokens" if limit else ""
+    print(f"model: {args.model}  cwd: {cwd}")
+    print(f"session: {session}（{'继续' if resumed else '新建'}）  db: {db}{threshold}")
+
+    if args.prompt:
+        turn(agent, " ".join(args.prompt), config)
+        return
+
+    while True:
+        try:
+            line = input("\n&gt; ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        if line in {"/exit", "/quit"}:
+            return
+        if line:
+            turn(agent, line, config)
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="llama-cpp"><a class="header" href="#llama-cpp">llama-cpp</a></h1>
+<p>先在 <a href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp 官方预构建页面</a>下载预编译文件。windows核显可下载<code>Windows x64 (Vulkan)</code>文件；cuda等环境比较特殊的，需要下载<code>Windows x64 (CUDA 13) - CUDA 13.5 DLLs</code>两个文件，并将cuda dll解压放到前者的文件夹下</p>
+<h2 id="模型能力测试"><a class="header" href="#模型能力测试">模型能力测试</a></h2>
+<p>洗车难题：</p>
+<pre><code>我想洗车，洗车店距离我家 50 米，你建议我开车去还是走路去？
+</code></pre>
+<p>鹈鹕骑车：</p>
+<pre><code>创建一个HTML，内容是SVG绘制一个鹈鹕骑自行车的2D动画
+</code></pre>
+<h2 id="qwen4-35b-a3b"><a class="header" href="#qwen4-35b-a3b">qwen4-35b-a3b</a></h2>
+<pre><code class="language-bash">llama-b12977-bin-win-vulkan-x64/llama-server `
+    -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf `
+    --spec-type draft-mtp --spec-draft-n-max 2 `
+    --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU `
+    --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.01 `
+    --presence-penalty 1.5 --repeat-penalty 1.0 `
+    -np 1 -fa on -t 8 --reasoning-effort high `
+    -c 131072 -b 4096 -ub 2048
+</code></pre>
+<h2 id="clef"><a class="header" href="#clef">clef</a></h2>
+<pre><code class="language-bash">llama-b11869-bin-win-vulkan-x64/llama-server `
+-m Cloudflare_clef-IQ4_XS.gguf `
+-mm mmproj-Cloudflare_clef-bf16.gguf
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="onnxruntime"><a href="#onnxruntime" class="header">onnxruntime</a></h1>
+<h2 id="dinov3图片向量模型"><a class="header" href="#dinov3图片向量模型">dinov3图片向量模型</a></h2>
+<pre><code class="language-py">import time
+
+import onnxruntime as ort
+from transformers import AutoImageProcessor
+from transformers.image_utils import load_image
+
+# ===================== 1. 配置参数 =====================
+url = "http://images.cocodataset.org/val2017/000000039769.jpg"
+pretrained_model_name = "dinov3-vitb16-pretrain-lvd1689m-ONNX"
+onnx_model_path = "dinov3-vitb16-pretrain-lvd1689m-ONNX/model.onnx"
+
+processor = AutoImageProcessor.from_pretrained(pretrained_model_name)
+
+# 加载图片
+image = load_image(url)
+
+# 创建ONNX Runtime会话
+session = ort.InferenceSession(onnx_model_path, providers=["CPUExecutionProvider"])
+
+start_time = time.time()
+# 预处理：先返回 PyTorch 张量 (pt) —— 模型只支持这个格式
+inputs = processor(images=image, return_tensors="pt")
+
+# 关键：把 PyTorch tensor 转为 numpy 数组，给 ONNX 推理使用
+pixel_values = inputs["pixel_values"].cpu().detach().numpy()
+# 推理
+outputs = session.run(
+    ["pooler_output"],
+    {"pixel_values": pixel_values},
+)
+
+pooled_output = outputs[0]
+print(pooled_output[0][:5])
+print("onnxruntime耗时:", time.time() - start_time)
+</code></pre>
+<h2 id="safetensor转onnx"><a class="header" href="#safetensor转onnx">safetensor转onnx</a></h2>
+<pre><code class="language-py">from optimum.onnxruntime import (
+    AutoOptimizationConfig, ORTOptimizer, ORTModelForSequenceClassification
+)
+
+model_id = "../../models/text_classification_model"
+save_dir = "../../models/text_classification_model_onnx"
+
+# 加载一个 PyTorch 模型并将其导出为 ONNX 格式
+model = ORTModelForSequenceClassification.from_pretrained(model_id, export=True)
+
+# 创建优化器
+optimizer = ORTOptimizer.from_pretrained(model)
+
+# 通过创建相应的配置来定义优化策略
+optimization_config = AutoOptimizationConfig.O3()
+
+# 优化模型
+optimizer.optimize(save_dir=save_dir, optimization_config=optimization_config)
+</code></pre>
+<p>然后即可使用onnx模型进行推理：</p>
+<pre><code class="language-py">import time
+from transformers import AutoTokenizer
+from optimum.onnxruntime import pipeline
+from optimum.onnxruntime import ORTModelForSequenceClassification
+
+model = ORTModelForSequenceClassification.from_pretrained(save_dir, file_name="model_optimized.onnx")
+tokenizer = AutoTokenizer.from_pretrained(save_dir)
+onnx_pipeline = pipeline("text-classification", model=model, tokenizer=tokenizer)
+
+start_time = time.time()
+print(onnx_pipeline("猩红女巫美哭了，为何要弄我大快银 嘤嘤嘤"))
+print(f"耗时 {time.time() - start_time}")
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sd-cpp"><a href="#sd-cpp" class="header">sd-cpp</a></h1>
+<h2 id="qwen-image-21-turbo"><a class="header" href="#qwen-image-21-turbo">qwen-image-2.1-turbo</a></h2>
+<p>模型下载链接：</p>
+<ul>
+<li>
+<p><a href="https://www.modelscope.cn/models/unsloth/Qwen-Image-2.1-Turbo-GGUF/file/view/master/qwen-image-2.1-turbo-Q4_K_M.gguf">扩散主干网络</a></p>
+</li>
+<li>
+<p><a href="https://www.modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/file/view/master/vae%2Fqwen_image_2.1_vae_bf16.safetensors">变分自编码器</a></p>
+</li>
+<li>
+<p><a href="https://www.modelscope.cn/models/unsloth/Qwen3-VL-8B-Instruct-GGUF/file/view/master/Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf">文本编码器</a></p>
+</li>
+<li>
+<p><a href="https://www.modelscope.cn/models/unsloth/Qwen3-VL-8B-Instruct-GGUF/file/view/master/mmproj-BF16.gguf">视觉投影器</a></p>
+</li>
+</ul>
+<p>若显存不够，可添加：<code>--offload-to-cpu</code></p>
+<p>启动命令：</p>
+<pre><code class="language-bash">sd-master-2f016e8-bin-Linux-Ubuntu-24.04-x86_64-vulkan/sd-server \
+--diffusion-model qwen-image-2.1-turbo-Q4_K_M.gguf \
+--vae qwen_image_2.1_vae_bf16.safetensors \
+--llm Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf \
+--llm_vision mmproj-BF16.gguf \
+-v --diffusion-fa -H 1024 -W 512 --steps 8 --cfg-scale 1.0 \
+--sigmas qwen-image-2.1-turbo --sampling-method euler
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="playwright"><a href="#playwright" class="header">playwright</a></h1>
+<h2 id="非持久化示例"><a class="header" href="#非持久化示例">非持久化示例</a></h2>
+<pre><code class="language-py">import os
+import random
+import time
+
+from playwright.sync_api import sync_playwright
+
+
+def automatic_login():
+    p = sync_playwright().start()
+    # 改为非持久化上下文启动，不加载任何缓存
+    browser = p.chromium.launch(
+        channel="msedge",
+        headless=False,
+        args=[
+            "--disable-blink-features=AutomationControlled",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--disable-infobars",
+            "--test-type",
+            "--start-minimized",
+            "--window-size=1280,720",  # 明确指定窗口大小
+        ],
+    )
+
+    # 设置上下文窗口大小为1280x720
+    context = browser.new_context(
+        viewport={"width": 1280, "height": 720},  # 设置视口大小
+        user_agent=None,  # 使用默认UA
+    )
+
+    page = context.new_page()
+    page.add_init_script("""
+        Object.defineProperty(navigator, 'webdriver', {get: () =&gt; undefined});
+    """)
+
+    page.goto("https://www.baidu.com", timeout=0)
+    print("✅ 已自动打开百度，光标已定位输入框")
+
+    return p, browser, context, page
+
+
+def automatic_questioning(page, question: str):
+    """
+    光标已自动在输入框，直接输入问题 + 回车发送
+    """
+    print(f"\n💬 自动输入问题：{question}")
+    time.sleep(5)  # 等待页面加载完毕
+    page.bring_to_front()  # 将在地址栏的光标切换到标签页上
+
+    # 随机间隔打字（0.1~1秒随机波动）
+    for char in question:
+        page.keyboard.type(char)
+        delay = random.uniform(0.1, 1)  # 100~1000ms随机间隔
+        time.sleep(delay)
+
+    time.sleep(0.3)
+    # 回车发送
+    page.keyboard.press("Enter")
+    print("✅ 问题已发送，等待回答...")
+
+    # 等待搜索结果加载
+    time.sleep(5)
+
+    # 截屏并保存到脚本当前路径
+    screenshot_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), f"screenshot_{int(time.time())}.png"
+    )
+    page.screenshot(path=screenshot_path, full_page=True)
+    print(f"✅ 截图已保存：{screenshot_path}")
+
+    print("\n💡 全部流程执行完毕！等待浏览器关闭...")
+    time.sleep(3)  # 给用户一点时间查看结果
+    page.wait_for_event("close", timeout=0)
+
+
+def main(question: str):
+    p = None
+    browser = None
+    context = None
+    try:
+        p, browser, context, page = automatic_login()
+        automatic_questioning(page, question)
+
+    except Exception as e:
+        print(f"\n❌ 执行失败：{str(e)}")
+        import traceback
+
+        traceback.print_exc()
+        input("\n按回车键关闭程序...")
+    finally:
+        if context:
+            context.close()
+        if browser:
+            browser.close()
+        if p:
+            p.stop()
+
+
+if __name__ == "__main__":
+    question = "今天东莞的天气如何"
+    main(question=question)
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="pyautogui"><a href="#pyautogui" class="header">pyautogui</a></h1>
+<h2 id="自动化操作计算器"><a class="header" href="#自动化操作计算器">自动化操作计算器</a></h2>
+<pre><code class="language-py">import time
+
+import cv2
+import numpy as np
+import pyautogui
+import pyperclip
+from PIL import ImageGrab
+
+pyautogui.PAUSE = 0.4
+
+
+def find_multi_scale_template_edge(
+    template_path, scale_range=(0.6, 1.6), step=0.08, threshold=0.5
+):
+    """边缘检测匹配 - 兼容深色/浅色模式"""
+    template = cv2.imread(template_path, cv2.IMREAD_COLOR)
+    if template is None:
+        raise FileNotFoundError(f"模板图片不存在：{template_path}")
+
+    # 提取模板边缘
+    template_gray = cv2.cvtColor(template, cv2.COLOR_BGR2GRAY)
+    template_edge = cv2.Canny(template_gray, 50, 150)
+
+    # 截屏并提取边缘
+    screen_img = ImageGrab.grab()
+    screen = cv2.cvtColor(np.array(screen_img), cv2.COLOR_RGB2BGR)
+    screen_gray = cv2.cvtColor(screen, cv2.COLOR_BGR2GRAY)
+    screen_edge = cv2.Canny(screen_gray, 50, 150)
+
+    h_tpl, w_tpl = template_edge.shape[:2]
+    h_screen, w_screen = screen_edge.shape[:2]
+
+    best_val = -1.0
+    best_loc = None
+    best_scale = 1.0
+
+    scales = np.arange(scale_range[0], scale_range[1], step)
+
+    for scale in reversed(scales):
+        w_scaled = int(w_tpl * scale)
+        h_scaled = int(h_tpl * scale)
+
+        if w_scaled &gt;= w_screen or h_scaled &gt;= h_screen:
+            continue
+
+        resized_tpl = cv2.resize(
+            template_edge, (w_scaled, h_scaled), interpolation=cv2.INTER_LINEAR
+        )
+        res = cv2.matchTemplate(screen_edge, resized_tpl, cv2.TM_CCOEFF_NORMED)
+        _, max_val, _, max_loc = cv2.minMaxLoc(res)
+
+        if max_val &gt; best_val:
+            best_val = max_val
+            best_loc = max_loc
+            best_scale = scale
+
+        if best_val &gt; 0.75:
+            break
+
+    if best_val &lt; threshold:
+        return None
+
+    x, y = best_loc
+    w = int(w_tpl * best_scale)
+    h = int(h_tpl * best_scale)
+    return (x, y, w, h)
+
+
+def main():
+    pyautogui.hotkey("win")
+    time.sleep(0.6)
+
+    pyperclip.copy("计算器")
+    time.sleep(0.2)
+    pyautogui.hotkey("ctrl", "v")
+    time.sleep(0.4)
+
+    pyautogui.press("enter")
+    time.sleep(1.2)
+
+    pyautogui.typewrite("1+1=")
+    time.sleep(0.8)
+
+    try:
+        # 使用边缘检测匹配
+        loc = find_multi_scale_template_edge(
+            template_path="test1.png",
+            scale_range=(0.6, 1.6),
+            step=0.08,
+            threshold=0.5,
+        )
+
+        if loc:
+            x, y, w, h = loc
+            print(f"匹配成功 位置：{loc}")
+            cx = x + w // 2
+            cy = y + h // 2
+            pyautogui.click(cx, cy)
+            print("已点击，任务完成")
+        else:
+            print("未匹配到 test1.png")
+    except Exception as e:
+        print("定位异常：", e)
+
+
+if __name__ == "__main__":
+    start = time.time()
+    main()
+    print(f"总耗时：{time.time() - start:.2f}s")
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="python"><a href="#python" class="header">python</a></h1>
+<h2 id="uv"><a class="header" href="#uv">uv</a></h2>
+<p>安装uv：<code>pip install uv</code></p>
+<p>uv设置国内镜像源：环境变量添加<code>UV_DEFAULT_INDEX</code>，值为<code>https://mirrors.aliyun.com/pypi/simple</code></p>
+<p>初始化项目：<code>uv init --python=3.13</code></p>
+<p>接着创建虚拟环境：<code>uv venv</code></p>
+<p>新增包：<code>uv add numpy</code></p>
+<p>运行程序：<code>uv run main.py</code></p>
+<p>在某些特殊包，如pytorch，需要在<code>pyproject.toml</code>文件中设置索引，方式如下：</p>
+<pre><code class="language-toml">[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu" },
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://mirrors.nju.edu.cn/pytorch/whl/cpu"
+explicit = true
+</code></pre>
+<h2 id="ruff"><a class="header" href="#ruff">ruff</a></h2>
+<p>在开发环境安装ruff：<code>uv add --dev ruff</code></p>
+<p>在vs code中安装ruff插件：在插件中搜索ruff，安装Astral Software公司开发的插件，在py文件中，可右键，然后选择“格式化文档“，可对代码进行格式化，同时还可以使用快捷键ctrl + shift + p打开面板，选择“ruff: format imports“进一步格式化导入，代码看起来会更规范</p>
+<p>可对项目进行语法检查：<code>uv run ruff check --fix</code></p>
+<h2 id="ty"><a class="header" href="#ty">ty</a></h2>
+<p>在开发环境安装ruff：<code>uv add --dev ty</code></p>
+<p>在vs code中安装ty插件：在插件中搜索ty，安装Astral公司开发的插件</p>
+<p>可对项目进行类型检查：<code>uv run ty check</code></p>
+<h2 id="pyinstaller和nuitka"><a class="header" href="#pyinstaller和nuitka">pyinstaller和nuitka</a></h2>
+<p>pyinstaller打包速度快，但性能和安全性一般，而nuitka则反之。另外打包还分为单文件打包和文件夹打包，一般推荐文件夹格式，因为避免了解压，性能更好。最后如果你的代码对于安全性和环境要求不高，甚至不需要打包，直接在目标机器同步环境即可，或拷贝python环境</p>
+<pre><code class="language-bash">uv run pyinstaller -w -i NONE -F main.py
+</code></pre>
+<pre><code class="language-bash">uv run nuitka `
+--mode=onefile `
+--enable-plugin=pyside6 `
+--windows-console-mode=disable `
+--include-windows-runtime-dlls=yes `
+--remove-output `
+--output-filename=myapp `
+main.py
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="transformers"><a href="#transformers" class="header">transformers</a></h1>
+<h2 id="文本分类"><a class="header" href="#文本分类">文本分类</a></h2>
+<p>模型训练：</p>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model pengzhendong/chinese-lert-base --local_dir models/chinese-lert-base
+
+import evaluate
+import numpy as np
+from datasets import load_dataset
+from transformers import AutoModelForSequenceClassification
+from transformers import AutoTokenizer
+from transformers import DataCollatorWithPadding
+from transformers import TrainingArguments, Trainer
+
+EPOCHS = 5  # 模型学习训练集的轮次
+BATCH_SIZE = 4  # 模型并行学习的样本数量
+LABEL_HEADER = "sentiment"  # 标签的表头名
+TEXT_HEADER = "text_a"  # 文本句子的表头名
+PRETRAINED_MODEL_NAME_OR_PATH = "../../models/chinese-lert-base"  # 预训练模型路径
+CSV_PATH = (
+    "../../datasets/label_studio文本分类数据集.csv"  # label-studio标注的文本分类数据集路径
+)
+OUPUT_CHECKPOINT_PATH = "../../models/text_classification_checkpoint"  # 训练过程中产生的模型文件
+OUTPUT_MODEL_PATH = "../../models/text_classification_model"  # 微调后的文本分类模型路径
+VAL_SIZE = 0.1  # 验证集的占比
+MAX_LENGTH = 256  # 输入文本的token长度，lert模型最大只能是512
+ACCURACY_PATH = "../../common/accuracy.py"  # 评估脚本本地路径
+
+# 从本地加载数据集
+dataset = load_dataset("csv", data_files=CSV_PATH)
+dataset = dataset.select_columns([LABEL_HEADER, TEXT_HEADER])
+dataset = dataset.rename_column(LABEL_HEADER, "label")
+dataset = dataset.rename_column(TEXT_HEADER, "text")
+print(dataset)
+
+# 获取标签和数字的映射关系
+labels = dataset["train"]["label"]
+id2label = {}
+label2id = {}
+unique_labels = set(labels)
+num_labels = len(unique_labels)
+for index, label in enumerate(unique_labels):
+    id2label[index] = label
+    label2id[label] = index
+print("文本分类映射关系：", label2id)
+
+# 将中文标签转换为数字
+dataset = dataset.map(
+    lambda str_value: {"label": label2id[str_value]}, input_columns="label"
+)
+
+# 拆分训练集和验证集
+splits = dataset["train"].train_test_split(test_size=VAL_SIZE)
+
+# 加载文本转数字工具
+tokenizer = AutoTokenizer.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    use_fast=True,
+    max_length=MAX_LENGTH,
+    truncation=True,
+    padding="max_length",
+)
+
+# 定义文本转数字的函数，其中设置了过长文本的截断
+def preprocess_function(examples):
+    return tokenizer(examples["text"])
+
+
+tokenized_imdb = splits.map(preprocess_function, batched=True)
+
+# 设置短文本动态填充的参数
+data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+accuracy = evaluate.load(ACCURACY_PATH)
+
+# 定义评估模型的函数
+def compute_metrics(eval_pred):
+    predictions, labels = eval_pred
+    predictions = np.argmax(predictions, axis=1)
+    return accuracy.compute(predictions=predictions, references=labels)
+
+# 加载预训练模型，将其应用文本分类任务
+model = AutoModelForSequenceClassification.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    num_labels=num_labels,
+    id2label=id2label,
+    label2id=label2id, 
+)
+
+# 使得模型的tensor连续，避免报错
+for param in model.parameters():
+    param.data = param.data.contiguous()
+
+# 定义模型训练参数
+training_args = TrainingArguments(
+    output_dir=OUPUT_CHECKPOINT_PATH,
+    learning_rate=2e-5,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    num_train_epochs=EPOCHS,
+    weight_decay=0.01,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    save_total_limit=1,
+    fp16=True,
+)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized_imdb["train"],
+    eval_dataset=tokenized_imdb["test"],
+    tokenizer=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+)
+
+trainer.train() 
+model.save_pretrained(OUTPUT_MODEL_PATH)
+tokenizer.save_pretrained(OUTPUT_MODEL_PATH)
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">from transformers import pipeline
+ 
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    OUTPUT_MODEL_PATH,
+    low_cpu_mem_usage=True,  
+    attn_implementation="sdpa",  
+    device_map="cpu",  
+)
+model.eval()
+tokenizer = AutoTokenizer.from_pretrained(    
+    OUTPUT_MODEL_PATH,
+    use_fast=True,
+    max_length=MAX_LENGTH,
+    truncation=True,
+    padding="max_length",
+)
+classifier = pipeline(
+    task="text-classification",
+    model=model,
+    tokenizer=tokenizer,
+    batch_size=16
+)
+
+text_list = ["猩红女巫美哭了，为何要弄我大快银 嘤嘤嘤"]
+print(classifier(text_list))
+</code></pre>
+<h2 id="实体识别"><a class="header" href="#实体识别">实体识别</a></h2>
+<p>模型训练：</p>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model pengzhendong/chinese-lert-base --local_dir models/chinese-lert-base
+
+import datasets
+import evaluate
+import numpy as np
+import pandas as pd
+from transformers import AutoModelForTokenClassification
+from transformers import AutoTokenizer
+from transformers import DataCollatorForTokenClassification
+from transformers import TrainingArguments, Trainer
+
+EPOCHS = 10  # 模型学习训练集的轮次
+BATCH_SIZE = 4  # 模型并行学习的样本数量
+PRETRAINED_MODEL_NAME_OR_PATH = "../../models/chinese-lert-base"  # 预训练模型路径
+CSV_PATH = (
+    "../../datasets/label_studio实体识别数据集.csv"  # label-studio标注的实体识别数据集路径
+)
+OUPUT_CHECKPOINT_PATH = (
+    "../../models/token_classification_checkpoint"  # 训练过程中产生的模型文件
+)
+OUTPUT_MODEL_PATH = "../../models/token_classification_model"  # 微调后的文本分类模型路径
+VAL_SIZE = 0.1  # 验证集的占比
+MAX_LENGTH = 256  # 输入文本的token长度，lert模型最大只能是512
+SEQEVAL_PATH = "../../common/seqeval.py"  # 评估脚本本地路径
+
+# 读取从label-stuido打标好的序列标注文件
+data = pd.read_csv(CSV_PATH)
+
+# 数据处理和转换
+formatted_data = []
+label_set = set()  # 用集合存储标签，用于获取标签和数字的映射关系
+for idx, row in data.iterrows():
+    tokens = list(row["text"])  # 将文本拆分为单词列表
+    ner_tags = ["O"] * len(tokens)  # 初始化标签列表，默认为非实体('0')
+    if isinstance(row["label"], str):
+        entities = eval(row["label"])  # 提取实体注释
+        for entity in entities:
+            start = entity["start"]
+            end = entity["end"]
+            label = entity["labels"][0]
+            label_set.add(label)
+            ner_tags[start] = f"B-{label}"  # 实体开头位置标记为'B-实体类别'
+            for i in range(start + 1, end):
+                ner_tags[i] = f"I-{label}"  # 实体内部位置标记为'I-实体类别'
+    formatted_data.append({"id": str(idx), "tokens": tokens, "ner_tags": ner_tags})
+
+# 获取标签和数字的映射关系
+label_name_list = ["O"]
+for label_name in label_set:
+    start_label_name = f"B-{label_name}"
+    end_label_name = f"I-{label_name}"
+    label_name_list.append(start_label_name)
+    label_name_list.append(end_label_name)
+label2id = {}
+id2label = {}
+for i, category in enumerate(label_name_list):
+    label2id[category] = i
+    id2label[i] = category
+
+print("标签映射关系：", label2id)
+
+# 将中文标签转换为数字
+id_list = []
+tokens_nested_list = []
+ner_tags_nested_list = []
+for item in formatted_data:
+    id_list.append(item["id"])
+    tokens_nested_list.append(item["tokens"])
+    ner_tags_list = [label2id[str_label] for str_label in item["ner_tags"]]
+    ner_tags_nested_list.append(ner_tags_list)
+
+# 将数据转换为datasets.Dataset对象
+data_dict = {
+    "id": id_list,
+    "tokens": tokens_nested_list,
+    "ner_tags": ner_tags_nested_list,
+}
+
+dataset = datasets.Dataset.from_dict(data_dict)
+
+# 使用 train_test_split 函数来拆分数据集
+split_data = dataset.train_test_split(test_size=VAL_SIZE)
+print(split_data)
+
+tokenizer = AutoTokenizer.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    use_fast=True,
+    truncation=True,
+    model_max_length=MAX_LENGTH,
+    padding="max_length",
+)
+
+def tokenize_and_align_labels(examples):
+    tokenized_inputs = tokenizer(
+        examples["tokens"],
+        is_split_into_words=True,
+    )
+
+    labels = []
+    for i, label in enumerate(examples["ner_tags"]):
+        word_ids = tokenized_inputs.word_ids(
+            batch_index=i
+        )  # 将标记映射到它们各自的单词。
+        previous_word_idx = None
+        label_ids = []
+        for word_idx in word_ids:  # 将特殊字符设置为 -100。
+            if word_idx is None:
+                label_ids.append(-100)
+            elif word_idx != previous_word_idx:  # 仅标记给定单词的第一个标记。
+                label_ids.append(label[word_idx])
+            else:
+                label_ids.append(-100)
+            previous_word_idx = word_idx
+        labels.append(label_ids)
+
+    tokenized_inputs["labels"] = labels
+    return tokenized_inputs
+
+tokenized_wnut = split_data.map(tokenize_and_align_labels, batched=True)
+
+seqeval = evaluate.load(SEQEVAL_PATH)
+
+
+def compute_metrics(p):
+    predictions, labels = p
+    predictions = np.argmax(predictions, axis=2)
+
+    true_predictions = [
+        [label_name_list[p] for (p, l) in zip(prediction, label) if l != -100]
+        for prediction, label in zip(predictions, labels)
+    ]
+    true_labels = [
+        [label_name_list[l] for (p, l) in zip(prediction, label) if l != -100]
+        for prediction, label in zip(predictions, labels)
+    ]
+
+    results = seqeval.compute(predictions=true_predictions, references=true_labels)
+    return {
+        "accuracy": results["overall_accuracy"],
+        "precision": results["overall_precision"],
+        "recall": results["overall_recall"],
+        "f1": results["overall_f1"],
+    }
+
+model = AutoModelForTokenClassification.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    num_labels=len(label_name_list),
+    id2label=id2label,
+    label2id=label2id,
+)
+
+# 使得模型的tensor连续，避免报错
+for param in model.parameters():
+    param.data = param.data.contiguous()
+
+training_args = TrainingArguments(
+    output_dir=OUPUT_CHECKPOINT_PATH,
+    learning_rate=2e-5,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    num_train_epochs=EPOCHS,
+    weight_decay=0.01,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    save_total_limit=1,
+    fp16=True,
+)
+
+data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized_wnut["train"],
+    eval_dataset=tokenized_wnut["test"],
+    tokenizer=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+)
+
+trainer.train()
+model.save_pretrained(OUTPUT_MODEL_PATH)
+tokenizer.save_pretrained(OUTPUT_MODEL_PATH)
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">from transformers import pipeline
+
+model = AutoModelForTokenClassification.from_pretrained(
+    OUTPUT_MODEL_PATH,
+    low_cpu_mem_usage=True,  
+    attn_implementation="sdpa",  
+    device_map="cpu",  
+)
+model.eval()
+tokenizer = AutoTokenizer.from_pretrained(    
+    OUTPUT_MODEL_PATH,
+    use_fast=True,
+    model_max_length=MAX_LENGTH,
+    truncation=True,
+    padding="max_length",
+)
+ner = pipeline(
+    task="ner",
+    model=model,
+    tokenizer=tokenizer,
+    batch_size=16,
+    aggregation_strategy="simple"
+)
+
+text_list = ["猩红女巫太好看啦！钢铁侠也不赖"]
+print(ner(text_list))
+</code></pre>
+<h2 id="文本表征"><a class="header" href="#文本表征">文本表征</a></h2>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model BAAI/bge-m3 --local_dir models/bge-m3
+
+from sentence_transformers import SentenceTransformer
+sentences_1 = ["今天天气真不错"]
+sentences_2 = ["今天天气晴朗"]
+model = SentenceTransformer('../../models/bge-m3')
+embeddings_1 = model.encode(sentences_1, normalize_embeddings=True)
+embeddings_2 = model.encode(sentences_2, normalize_embeddings=True)
+
+similarity = embeddings_1 @ embeddings_2.T
+print(similarity)
+</code></pre>
+<h2 id="端到端文本生成"><a class="header" href="#端到端文本生成">端到端文本生成</a></h2>
+<p>模型训练：</p>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model langboat/mengzi-t5-base --local_dir models/mengzi-t5-base
+
+import evaluate
+import numpy as np
+from datasets import load_dataset
+from transformers import AutoTokenizer
+from transformers import DataCollatorForSeq2Seq
+from transformers import AutoModelForSeq2SeqLM, Seq2SeqTrainingArguments, Seq2SeqTrainer
+
+EPOCHS = 10  # 模型学习训练集的轮次
+BATCH_SIZE = 4  # 模型并行学习的样本数量
+INPUT_HEADER = "text_a"  # 模型输入的表头名
+OUTPUT_HEADER = "sentiment"  # 模型输出的表头名
+PRETRAINED_MODEL_NAME_OR_PATH = "../../models/mengzi-t5-base"  # 预训练模型路径
+CSV_PATH = "../../datasets/label_studio文本分类数据集.csv"
+OUPUT_CHECKPOINT_PATH = (
+    "../../models/text2text_generation_checkpoint"  # 训练过程中产生的模型文件
+)
+OUTPUT_MODEL_PATH = "../../models/text2text_generation_model"  # 微调后的文本分类模型路径
+VAL_SIZE = 0.1  # 验证集的占比
+MAX_LENGTH = 256  # 输入文本的token长度，lert模型最大只能是512
+MAX_NEW_TOKENS = 8  # 模型输出文本的最大长度，最大可设置为512
+ROUGE_PATH = "../../common/rouge.py"  # 评估脚本本地路径
+
+# 从本地加载数据集
+dataset = load_dataset("csv", data_files=CSV_PATH)
+dataset = dataset.select_columns([INPUT_HEADER, OUTPUT_HEADER])
+dataset = dataset["train"].train_test_split(test_size=VAL_SIZE)
+
+tokenizer = AutoTokenizer.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    max_length=MAX_LENGTH,
+    truncation=True,
+    padding="max_length",
+)
+
+
+def preprocess_function(examples):
+    model_inputs = tokenizer(examples[INPUT_HEADER])
+
+    labels = tokenizer(text_target=examples[OUTPUT_HEADER])
+
+    model_inputs["labels"] = labels["input_ids"]
+    return model_inputs
+
+
+tokenized_billsum = dataset.map(preprocess_function, batched=True)
+
+rouge = evaluate.load(ROUGE_PATH)
+
+
+def compute_metrics(eval_pred):
+    predictions, labels = eval_pred
+    decoded_preds = tokenizer.batch_decode(predictions, skip_special_tokens=True)
+    labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
+    decoded_labels = tokenizer.batch_decode(labels, skip_special_tokens=True)
+
+    result = rouge.compute(
+        predictions=decoded_preds, references=decoded_labels, use_stemmer=True
+    )
+
+    prediction_lens = [
+        np.count_nonzero(pred != tokenizer.pad_token_id) for pred in predictions
+    ]
+    result["gen_len"] = np.mean(prediction_lens)
+
+    return {k: round(v, 4) for k, v in result.items()}
+
+model = AutoModelForSeq2SeqLM.from_pretrained(PRETRAINED_MODEL_NAME_OR_PATH)
+
+training_args = Seq2SeqTrainingArguments(
+    output_dir=OUPUT_CHECKPOINT_PATH,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    learning_rate=2e-5,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    weight_decay=0.01,
+    save_total_limit=1,
+    num_train_epochs=EPOCHS,
+    predict_with_generate=True,
+    generation_max_length=MAX_NEW_TOKENS,
+    load_best_model_at_end=True,
+    fp16=True,
+)
+
+data_collator = DataCollatorForSeq2Seq(
+    tokenizer=tokenizer, model=PRETRAINED_MODEL_NAME_OR_PATH
+)
+
+trainer = Seq2SeqTrainer(
+    model=model,
+    args=training_args,
+    train_dataset=tokenized_billsum["train"],
+    eval_dataset=tokenized_billsum["test"],
+    processing_class=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+)
+
+trainer.train()
+model.save_pretrained(OUTPUT_MODEL_PATH)
+tokenizer.save_pretrained(OUTPUT_MODEL_PATH)
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">from transformers import pipeline
+
+tokenizer = AutoTokenizer.from_pretrained(
+    OUTPUT_MODEL_PATH,
+    truncation=True,
+    max_length=MAX_LENGTH,
+    padding="max_length",
+    use_fast=True,
+)
+model = AutoModelForSeq2SeqLM.from_pretrained(
+    OUTPUT_MODEL_PATH,
+    low_cpu_mem_usage=True,  
+    device_map="cpu",  
+)
+model.eval()
+text2text = pipeline(
+    "text2text-generation",
+    tokenizer=tokenizer,
+    model=model,
+    batch_size=16
+)
+</code></pre>
+<h2 id="语音识别"><a class="header" href="#语音识别">语音识别</a></h2>
+<pre><code class="language-py">from funasr import AutoModel
+from funasr.utils.postprocess_utils import rich_transcription_postprocess
+
+model_dir = "iic/SenseVoiceSmall"
+
+model = AutoModel(
+    model=model_dir,
+    vad_model="fsmn-vad",
+    vad_kwargs={"max_single_segment_time": 30000},
+    device="cpu",  # "cpu", "cuda:0"
+)
+
+res = model.generate(
+    input=f"{model.model_path}/example/zh.mp3",
+    cache={},
+    language="auto",  
+    use_itn=True,
+    batch_size_s=60,
+    merge_vad=True,  
+    merge_length_s=15,
+)
+text = rich_transcription_postprocess(res[0]["text"])
+</code></pre>
+<h2 id="翻译"><a class="header" href="#翻译">翻译</a></h2>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model aiyueqi/alirezamsh_small100 --local_dir models/small100
+
+from transformers import M2M100ForConditionalGeneration
+from tokenization_small100 import SMALL100Tokenizer
+
+model = M2M100ForConditionalGeneration.from_pretrained("../../models/small100")
+tokenizer = SMALL100Tokenizer.from_pretrained("../../models/small100")
+
+src_text = "生活就像一盒巧克力。"
+tokenizer.tgt_lang = "en"
+encoded_zh = tokenizer(src_text, return_tensors="pt")
+generated_tokens = model.generate(**encoded_zh)
+en_text = tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)
+
+print(en_text)
+</code></pre>
+<h2 id="图像分类"><a class="header" href="#图像分类">图像分类</a></h2>
+<p>模型训练：</p>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model tiansz/dinov2-base --local_dir models/dinov2-base
+
+import evaluate
+import numpy as np
+from datasets import load_dataset
+from transformers import AutoImageProcessor
+from transformers import DefaultDataCollator
+from torchvision.transforms import RandomResizedCrop, Compose, Normalize, ToTensor
+from transformers import AutoModelForImageClassification, TrainingArguments, Trainer
+
+EPOCHS = 5  # 模型学习训练集的轮次
+BATCH_SIZE = 4  # 模型并行学习的样本数量
+PRETRAINED_MODEL_NAME_OR_PATH = "../../models/dinov2-base"  # 预训练模型路径
+IMADE_PATH = "../../datasets/图像分类数据集"  # 图像训练集路径
+OUPUT_CHECKPOINT_PATH = "../../models/image_classification_checkpoint"  # 训练过程中产生的模型文件
+OUTPUT_MODEL_PATH = "../../models/image_classification_model"  # 微调后的文本分类模型路径
+VAL_SIZE = 0.2  # 验证集的占比
+ACCURACY_PATH = "../../common/accuracy.py"  # 评估脚本本地路径
+
+img_dataset = load_dataset("imagefolder", data_dir=IMADE_PATH)
+img_dataset = img_dataset["train"].train_test_split(test_size=VAL_SIZE)
+print(img_dataset)
+
+labels = img_dataset["train"].features["label"].names
+label2id, id2label = dict(), dict()
+for i, label in enumerate(labels):
+    label2id[label] = str(i)
+    id2label[str(i)] = label
+
+print("标签映射关系：", label2id)
+
+image_processor = AutoImageProcessor.from_pretrained(PRETRAINED_MODEL_NAME_OR_PATH)
+normalize = Normalize(mean=image_processor.image_mean, std=image_processor.image_std)
+size = (
+    image_processor.size["shortest_edge"]
+    if "shortest_edge" in image_processor.size
+    else (image_processor.size["height"], image_processor.size["width"])
+)
+_transforms = Compose([RandomResizedCrop(size), ToTensor(), normalize])
+
+
+def transforms(examples):
+    examples["pixel_values"] = [
+        _transforms(img.convert("RGB")) for img in examples["image"]
+    ]
+    del examples["image"]
+    return examples
+
+
+img_dataset = img_dataset.with_transform(transforms)
+
+accuracy = evaluate.load(ACCURACY_PATH)
+
+
+def compute_metrics(eval_pred):
+    predictions, labels = eval_pred
+    predictions = np.argmax(predictions, axis=1)
+    return accuracy.compute(predictions=predictions, references=labels)
+
+model = AutoModelForImageClassification.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    num_labels=len(labels),
+    id2label=id2label,
+    label2id=label2id,
+)
+
+training_args = TrainingArguments(
+    output_dir=OUPUT_CHECKPOINT_PATH,
+    remove_unused_columns=False,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    learning_rate=5e-5,
+    per_device_train_batch_size=BATCH_SIZE,
+    gradient_accumulation_steps=4,
+    per_device_eval_batch_size=BATCH_SIZE,
+    num_train_epochs=EPOCHS,
+    warmup_ratio=0.1,
+    load_best_model_at_end=True,
+    save_total_limit=1,
+    fp16=True,
+)
+
+data_collator = DefaultDataCollator()
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    data_collator=data_collator,
+    train_dataset=img_dataset["train"],
+    eval_dataset=img_dataset["test"],
+    processing_class=image_processor,
+    compute_metrics=compute_metrics,
+)
+
+trainer.train()
+model.save_pretrained(OUTPUT_MODEL_PATH)
+image_processor.save_pretrained(OUTPUT_MODEL_PATH)
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">from transformers import pipeline
+
+clf = pipeline(
+    "image-classification",
+    model=OUTPUT_MODEL_PATH
+)
+
+print(clf("../../images/猫(测试用).jpg"))
+</code></pre>
+<h2 id="视频分类"><a class="header" href="#视频分类">视频分类</a></h2>
+<p>模型训练：</p>
+<pre><code class="language-py"># pytorchvideo需要修改依赖，导航到此路径： .venv\Lib\site-packages\pytorchvideo\transforms\augmentations.py
+# 然后修改第9行代码 "import torchvision.transforms.functional_tensor as F_t"  为：
+# "import torchvision.transforms._functional_tensor as F_t"   新增了 _ 符号
+
+# 下载视频预训练模型：uv run modelscope download --model tiansz/videomae-base --local_dir models/videomae-base
+
+# 训练集链接：https://hf-mirror.com/datasets/sayakpaul/ucf101-subset/blob/main/UCF101_subset.tar.gz
+
+import os
+import pathlib
+import evaluate
+import numpy as np
+import pytorchvideo.data
+import torch
+from pytorchvideo.transforms import (
+    ApplyTransformToKey,
+    Normalize,
+    RandomShortSideScale,
+    UniformTemporalSubsample,
+)
+from torchvision.transforms import (
+    Compose,
+    Lambda,
+    RandomCrop,
+    RandomHorizontalFlip,
+    Resize,
+)
+from transformers import TrainingArguments, Trainer
+from transformers import VideoMAEImageProcessor, VideoMAEForVideoClassification
+
+EPOCHS = 10  # 模型学习训练集的轮次
+BATCH_SIZE = 2  # 模型并行学习的样本数量
+PRETRAINED_MODEL_NAME_OR_PATH = "../../models/videomae-base"  # 预训练模型路径
+VIDEO_PATH = "../../datasets/UCF101_subset"  # 图像训练集路径
+OUPUT_CHECKPOINT_PATH = "../../models/video_classification_checkpoint"  # 训练过程中产生的模型文件
+OUTPUT_MODEL_PATH = "../../models/video_classification_model"  # 微调后的文本分类模型路径
+ACCURACY_PATH = "../../common/accuracy.py"  # 评估脚本本地路径
+VIDEO_TYPE = "avi"
+
+dataset_root_path = pathlib.Path(VIDEO_PATH)
+
+train_video_file_paths = list(dataset_root_path.glob(f"train/*/*.{VIDEO_TYPE}"))
+val_video_file_paths = list(dataset_root_path.glob(f"val/*/*.{VIDEO_TYPE}"))
+test_video_file_paths = list(dataset_root_path.glob(f"test/*/*.{VIDEO_TYPE}"))
+print("训练集视频数量：", len(train_video_file_paths))
+print("验证集视频数量：", len(val_video_file_paths))
+print("测试集视频数量：", len(test_video_file_paths))
+# 获取指定目录下所有视频文件的路径
+all_video_file_paths = (
+    train_video_file_paths + val_video_file_paths + test_video_file_paths
+)
+
+# 每个类别标签映射到一个唯一的整数标识符
+cur_sep = os.path.sep
+class_labels = sorted({str(path).split(cur_sep)[5] for path in all_video_file_paths})
+label2id = {label: i for i, label in enumerate(class_labels)}
+id2label = {i: label for label, i in label2id.items()}
+print("视频标签映射关系：", label2id)
+
+# 处理视频数据的图像处理器
+image_processor = VideoMAEImageProcessor.from_pretrained(PRETRAINED_MODEL_NAME_OR_PATH)
+
+# 加载预训练模型用于视频分类任务
+model = VideoMAEForVideoClassification.from_pretrained(
+    PRETRAINED_MODEL_NAME_OR_PATH,
+    label2id=label2id,
+    id2label=id2label,
+    ignore_mismatched_sizes=True,
+)
+
+# 获取图像的均值和标准差
+mean = image_processor.image_mean
+std = image_processor.image_std
+
+# 确定图像的目标尺寸
+if "shortest_edge" in image_processor.size:
+    height = width = image_processor.size["shortest_edge"]
+else:
+    height = image_processor.size["height"]
+    width = image_processor.size["width"]
+resize_to = (height, width)
+
+# 频帧的采样方式、数据增强变换等。并且验证集不进行数据增强，更好地模拟模型在实际使用中的情况
+num_frames_to_sample = model.config.num_frames
+sample_rate = 4
+fps = 30
+clip_duration = num_frames_to_sample * sample_rate / fps
+train_transform = Compose(
+    [
+        ApplyTransformToKey(
+            key="video",
+            transform=Compose(
+                [
+                    UniformTemporalSubsample(num_frames_to_sample),
+                    Lambda(lambda x: x / 255.0),
+                    Normalize(mean, std),
+                    RandomShortSideScale(min_size=256, max_size=320),
+                    RandomCrop(resize_to),
+                    RandomHorizontalFlip(p=0.5),
+                ]
+            ),
+        ),
+    ]
+)
+train_dataset = pytorchvideo.data.Ucf101(
+    data_path=os.path.join(dataset_root_path, "train"),
+    clip_sampler=pytorchvideo.data.make_clip_sampler("random", clip_duration),
+    decode_audio=False,
+    transform=train_transform,
+)
+
+val_transform = Compose(
+    [
+        ApplyTransformToKey(
+            key="video",
+            transform=Compose(
+                [
+                    UniformTemporalSubsample(num_frames_to_sample),
+                    Lambda(lambda x: x / 255.0),
+                    Normalize(mean, std),
+                    Resize(resize_to),
+                ]
+            ),
+        ),
+    ]
+)
+val_dataset = pytorchvideo.data.Ucf101(
+    data_path=os.path.join(dataset_root_path, "val"),
+    clip_sampler=pytorchvideo.data.make_clip_sampler("uniform", clip_duration),
+    decode_audio=False,
+    transform=val_transform,
+)
+
+args = TrainingArguments(
+    OUPUT_CHECKPOINT_PATH,
+    remove_unused_columns=False,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    learning_rate=5e-5,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    warmup_ratio=0.1,
+    load_best_model_at_end=True,
+    save_total_limit=1,
+    fp16=True,
+    max_steps=(train_dataset.num_videos // BATCH_SIZE) * EPOCHS,
+)
+
+metric = evaluate.load(ACCURACY_PATH)
+
+def compute_metrics(eval_pred):
+    predictions = np.argmax(eval_pred.predictions, axis=1)
+    return metric.compute(predictions=predictions, references=eval_pred.label_ids)
+
+
+def collate_fn(examples):
+    pixel_values = torch.stack(
+        [example["video"].permute(1, 0, 2, 3) for example in examples]
+    )
+    labels = torch.tensor([example["label"] for example in examples])
+    return {"pixel_values": pixel_values, "labels": labels}
+
+
+trainer = Trainer(
+    model,
+    args,
+    train_dataset=train_dataset,
+    eval_dataset=val_dataset,
+    processing_class=image_processor,
+    compute_metrics=compute_metrics,
+    data_collator=collate_fn,
+)
+
+trainer.train()
+model.save_pretrained(OUTPUT_MODEL_PATH)
+image_processor.save_pretrained(OUTPUT_MODEL_PATH)
+# 这里轮次显示很大，但没有问题，不必在意
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">from transformers import pipeline
+
+video_cls = pipeline(
+    task="video-classification",
+    model=OUTPUT_MODEL_PATH,
+    use_fast=True
+)
+
+print(
+    video_cls(
+        "../../datasets/UCF101_subset/test/BaseballPitch/v_BaseballPitch_g24_c04.avi"
+    )
+)
+</code></pre>
+<h2 id="零样本目标检测"><a class="header" href="#零样本目标检测">零样本目标检测</a></h2>
+<pre><code class="language-py"># 下载模型：https://docs.ultralytics.com/zh/models/yoloe/#predict-usage
+# 选择 yoloe-26x-seg-pf.pt 无提示词版本
+
+from ultralytics import YOLOE
+
+# Initialize a YOLOE model
+model = YOLOE("../../models/yoloe-26x-seg-pf.pt")
+
+# Run prediction. No prompts required.
+results = model.predict("../../images/猫(测试用).jpg")
+
+# Show results
+results[0].save("../../images/猫(测试用)目标检测.jpg")
+</code></pre>
+<h2 id="ocr"><a class="header" href="#ocr">OCR</a></h2>
+<pre><code class="language-py">from rapidocr import RapidOCR
+
+engine = RapidOCR()
+
+img_url = "../../images/general_ocr_002.png"
+result = engine(img_url)
+print(result)
+</code></pre>
+<h2 id="图像embedding"><a class="header" href="#图像embedding">图像embedding</a></h2>
+<pre><code class="language-py"># uv 环境下可运行如下命令下载模型：
+# uv run modelscope download --model tiansz/nomic-embed-vision-v1.5 --local_dir models/nomic-embed-vision-v1.5
+
+import torch.nn.functional as F
+from modelscope import AutoModel, AutoImageProcessor
+from PIL import Image
+
+processor = AutoImageProcessor.from_pretrained("../../models/nomic-embed-vision-v1.5", use_fast=True)
+vision_model = AutoModel.from_pretrained("../../models/nomic-embed-vision-v1.5", trust_remote_code=True)
+
+image = Image.open("../../images/猫(测试用).jpg")
+
+inputs = processor(image, return_tensors="pt")
+
+img_emb = vision_model(**inputs).last_hidden_state
+img_embeddings = F.normalize(img_emb[:, 0], p=2, dim=1)
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="sklearn"><a href="#sklearn" class="header">sklearn</a></h1>
+<h2 id="文本聚类"><a class="header" href="#文本聚类">文本聚类</a></h2>
+<pre><code class="language-py"># 下载embedding模型
+# uv run modelscope download --model BAAI/bge-m3 --local_dir models/bge-m3
+
+import pandas as pd
+from sentence_transformers import SentenceTransformer
+from sklearn.cluster import AgglomerativeClustering
+
+# 原始语料
+corpus_texts = [
+    "怎样使胡子不浓密！",
+    "香港买手表哪里好",
+    "在杭州手机到哪里买",
+    "胡子长得太快怎么办？",
+]
+model = SentenceTransformer('../../models/bge-m3')
+embeddings_1 = model.encode(corpus_texts, normalize_embeddings=True)
+
+clustering = AgglomerativeClustering(n_clusters=None, distance_threshold=0.7).fit(embeddings_1)
+
+output_df = pd.DataFrame()
+output_df["文本"] = corpus_texts
+output_df["聚类标签"] = clustering.labels_
+
+print(output_df.head())
+</code></pre>
+<h2 id="聚类"><a class="header" href="#聚类">聚类</a></h2>
+<pre><code class="language-py">import numpy as np
+from sklearn.datasets import make_blobs
+from sklearn.cluster import AgglomerativeClustering
+
+CENTERS = [[1, 1], [-1, -1], [1, -1]]  # 聚类中心，指定数据点将围绕的三个中心坐标
+
+# 设置随机种子为0，以确保每次运行代码时生成的随机数相同
+np.random.seed(0)
+# 计算中心的数量（即聚类的数量），这里是3
+n_clusters = len(CENTERS)
+# 使用make_blobs函数生成包含3000个样本的数据集
+X, labels_true = make_blobs(n_samples=3000, centers=CENTERS, cluster_std=0.7)
+
+clustering = AgglomerativeClustering(n_clusters=None, distance_threshold=0.7).fit(X)
+
+print(clustering.labels_)
+</code></pre>
+<h2 id="分类"><a class="header" href="#分类">分类</a></h2>
+<p>数据预处理：</p>
+<pre><code class="language-py">import pandas as pd
+from autogluon.tabular import TabularPredictor
+
+LABEL_HEADER = "Transported"
+TRAIN_CSV_PATH = "../../datasets/分类训练集.csv"
+TEST_CSV_PATH = "../../datasets/分类测试集.csv"
+OUTPUT_MODEL_PATH = "../../models/tabular_classification"  # 模型保存路径
+
+df_train = pd.read_csv(TRAIN_CSV_PATH)
+
+df_train[LABEL_HEADER] = df_train[LABEL_HEADER].apply(lambda x: 1 if x else 0)
+df_test = pd.read_csv(TEST_CSV_PATH)
+df_train.drop('PassengerId', axis=1, inplace=True)
+df_test.drop('PassengerId', axis=1, inplace=True)
+df_train[['First_Name', 'Last_Name']] = df_train['Name'].str.split(' ', expand=True)
+df_test[['First_Name', 'Last_Name']] = df_test['Name'].str.split(' ', expand=True)
+df_train[['Cabin_1', 'Cabin_2', 'Cabin_3']] = df_train['Cabin'].str.split('/', expand=True)
+df_test[['Cabin_1', 'Cabin_2', 'Cabin_3']] = df_test['Cabin'].str.split('/', expand=True)
+</code></pre>
+<p>模型训练：</p>
+<pre><code class="language-py"># 启用最佳精度模式
+predictor = TabularPredictor(label=LABEL_HEADER, path=OUTPUT_MODEL_PATH).fit(
+    df_train, presets='experimental', time_limit=300
+)
+predictor.leaderboard()
+</code></pre>
+<p>模型推理：</p>
+<pre><code class="language-py">predictor = TabularPredictor.load(OUTPUT_MODEL_PATH)
+y_pred = predictor.predict(df_test)
+</code></pre>
+<h2 id="回归"><a class="header" href="#回归">回归</a></h2>
+<pre><code class="language-py">import pandas as pd
+from autogluon.tabular import TabularPredictor
+
+LABEL_HEADER = "SalePrice"
+TRAIN_CSV_PATH = "../../datasets/回归训练集.csv"
+TEST_CSV_PATH = "../../datasets/回归测试集.csv"
+OUTPUT_MODEL_PATH = "../../models/tabular_regression"  # 模型保存路径
+
+df_train = pd.read_csv(TRAIN_CSV_PATH)
+
+df_test = pd.read_csv(TEST_CSV_PATH)
+
+df_train.drop('Id', axis=1, inplace=True)
+df_test.drop('Id', axis=1, inplace=True)
+
+predictor = TabularPredictor(label=LABEL_HEADER, path=OUTPUT_MODEL_PATH).fit(
+    df_train, presets="experimental", time_limit=120
+)
+
+predictor.leaderboard()
+
+predictor = TabularPredictor.load(OUTPUT_MODEL_PATH)
+y_pred = predictor.predict(df_test)
+</code></pre>
+<h2 id="时间序列预测"><a class="header" href="#时间序列预测">时间序列预测</a></h2>
+<pre><code class="language-py">import pandas as pd
+from autogluon.timeseries import TimeSeriesDataFrame, TimeSeriesPredictor
+
+TRAIN_CSV_PATH = "../../datasets/时间序列预测训练集.csv"
+TEST_CSV_PATH = "../../datasets/时间序列预测测试集.csv"
+OUTPUT_MODEL_PATH = "../../models/time_series_forecasting_model" # 模型保存路径
+
+# 因为训练集过大，所以请到 https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data 下载 train.csv
+df_train = pd.read_csv(TRAIN_CSV_PATH, parse_dates=["date"])
+
+# 将数据转换为符合autogluon框架形式
+df_train.drop(['id', 'onpromotion'], axis=1, inplace=True)
+df_train = df_train.sort_values(by=['family', 'store_nbr', 'date'])
+df_train['item_id'] = df_train.groupby(['family', 'store_nbr']).ngroup()
+df_train = df_train.rename(columns={'date': 'timestamp'})
+df_train = df_train.set_index(['item_id', 'timestamp'])
+
+data = TimeSeriesDataFrame(df_train)
+
+predictor = TimeSeriesPredictor(
+    target="sales",
+    prediction_length=16,
+    eval_metric="RMSLE",
+    freq="D",
+    path=OUTPUT_MODEL_PATH
+).fit(data)
+
+predictor.leaderboard()
+
+predictor = TimeSeriesPredictor.load(OUTPUT_MODEL_PATH)
+predictions = predictor.predict(data)
+
+df_train = df_train.reset_index()
+df_train = df_train.loc[(df_train.timestamp &gt; "2017-7-30")]
+
+df_index = df_train[['store_nbr', 'family']]
+
+predictions = predictions.reset_index()
+predictions = predictions[['timestamp', 'mean']]
+
+predictions = predictions.reset_index(drop=True)
+df_index = df_index.reset_index(drop=True)
+
+df_pre = pd.concat([predictions, df_index], axis = 1)
+
+df_test = pd.read_csv(TEST_CSV_PATH, parse_dates=["date"])
+
+df_test.drop(['id', 'onpromotion'], axis=1, inplace=True)
+df_test = df_test.rename(columns={'date': 'timestamp'})
+
+predictions = pd.merge(
+    df_test,
+    df_pre,
+    left_on=["store_nbr", "family", "timestamp"],
+    right_on=["store_nbr", "family", "timestamp"],
+)
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="rust"><a href="#rust" class="header">rust</a></h1>
+<h2 id="设置国内镜像"><a class="header" href="#设置国内镜像">设置国内镜像</a></h2>
+<p>步骤一：设置 Rustup 镜像</p>
+<pre><code class="language-bash">export RUSTUP_DIST_SERVER="https://rsproxy.cn"
+export RUSTUP_UPDATE_ROOT="https://rsproxy.cn/rustup"
+</code></pre>
+<p>步骤二：安装 Rust</p>
+<p>步骤三：设置 crates.io 镜像， 修改配置 ~/.cargo/config</p>
+<pre><code class="language-bash">[source.crates-io]
+replace-with = 'rsproxy-sparse'
+[source.rsproxy]
+registry = "https://rsproxy.cn/crates.io-index"
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+[registries.rsproxy]
+index = "https://rsproxy.cn/crates.io-index"
+[net]
+git-fetch-with-cli = true
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="markitdown"><a href="#markitdown" class="header">markitdown</a></h1>
+<h2 id="多种格式文件转为markdown"><a class="header" href="#多种格式文件转为markdown">多种格式文件转为markdown</a></h2>
+<pre><code class="language-py">"""批量把文件夹里的文件转换成 Markdown（结构保留，按原目录层级输出）。
+
+    uv run python batch_to_markdown.py ./docs
+    uv run python batch_to_markdown.py ./docs -o ./docs_md --no-llm
+
+输出名保留原后缀，例如 report.pdf -&gt; report.pdf.md，避免同名文件互相覆盖。
+默认用 opencode-go 的 hy4-flash 为图片生成描述；凭据从 ~/.pi/agent 读取，
+也可用 OPENCODE_API_KEY / OPENCODE_BASE_URL / OPENCODE_SESSION_ID 覆盖。
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import sys
+from pathlib import Path
+
+from markitdown import MarkItDown, MarkItDownException
+from openai import OpenAI, OpenAIError
+
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp"}
+
+
+def llm_client() -&gt; OpenAI:
+    """构造指向 opencode-go 的 OpenAI 兼容客户端。"""
+    cfg = Path.home() / ".pi" / "agent"
+    key = (
+        os.getenv("OPENCODE_API_KEY")
+        or json.loads((cfg / "auth.json").read_text(encoding="utf-8"))["opencode-go"][
+            "key"
+        ]
+    )
+    models = json.loads((cfg / "models-store.json").read_text(encoding="utf-8"))[
+        "opencode-go"
+    ]["models"]
+    base_url = os.getenv("OPENCODE_BASE_URL") or next(
+        m["baseUrl"] for m in models if m["id"] == "hy4-flash"
+    )
+    session = (
+        os.getenv("OPENCODE_SESSION_ID")
+        or os.getenv("PI_SESSION_ID")
+        or "markitdown-example"
+    )
+    return OpenAI(
+        api_key=key,
+        base_url=base_url,
+        max_retries=0,  # 由下方循环控制重试次数，避免指数退避拖慢批量任务
+        default_headers={"x-opencode-session": session},
+    )
+
+
+def main() -&gt; None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path, help="待转换的文件夹")
+    p.add_argument("-o", "--output", type=Path, help="输出目录，默认 &lt;folder&gt;_md")
+    p.add_argument("--no-llm", action="store_true", help="不调用大模型描述图片")
+    args = p.parse_args()
+
+    src = args.folder.expanduser().resolve()
+    out = (args.output or src.with_name(src.name + "_md")).expanduser().resolve()
+    if not src.is_dir():
+        p.error(f"不是文件夹: {src}")
+    if out == src:
+        p.error("输出目录不能与输入目录相同")
+    out.mkdir(parents=True, exist_ok=True)
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    llm: OpenAI | None = None
+    if not args.no_llm:
+        try:
+            llm = llm_client()
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            TypeError,
+            StopIteration,
+            OpenAIError,
+        ) as exc:
+            # 配置不可用时退化为纯本地转换
+            print(f"未加载模型配置，跳过图片描述: {exc}", file=sys.stderr)
+    # 复用同一个转换器，避免重复加载模型
+    md = MarkItDown(llm_client=llm, llm_model="hy4-flash" if llm else None)
+
+    ok = failed = 0
+    for file in sorted(src.rglob("*")):
+        if not file.is_file() or file.suffix.lower() == ".md" or out in file.parents:
+            continue
+        # 图片描述走远程接口，偶发断连时重试；本地转换只尝试一次
+        for _ in range(3 if file.suffix.lower() in IMAGE_SUFFIXES else 1):
+            try:
+                text = md.convert_local(file).markdown
+                break
+            except (MarkItDownException, OSError) as exc:
+                error = exc
+        else:
+            print(f"跳过 {file.relative_to(src)}: {type(error).__name__}")
+            failed += 1
+            continue
+        target = out / (str(file.relative_to(src)) + ".md")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        print(f"✓ {file.relative_to(src)} -&gt; {target.relative_to(out)}")
+        ok += 1
+    print(f"完成: {ok} 个成功, {failed} 个跳过")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
