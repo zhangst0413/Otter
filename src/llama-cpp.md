@@ -2,6 +2,8 @@
 
 先在 [llama.cpp 官方预构建页面](https://github.com/ggml-org/llama.cpp/releases)下载预编译文件。windows核显可下载`Windows x64 (Vulkan)`文件；cuda等环境比较特殊的，需要下载`Windows x64 (CUDA 13) - CUDA 13.5 DLLs`两个文件，并将cuda dll解压放到前者的文件夹下
 
+还可在 [非官方ik-llama.cpp](https://github.com/zhangst0413/ik_llama.cpp/releases) 下载cpu优化版构建包
+
 ## 模型能力测试
 
 洗车难题：
@@ -18,6 +20,25 @@
 
 
 ## qwen4-35b-a3b
+
+ik-llama.cpp启动命令：
+
+```bash
+llama-server-windows-x64-avx512\llama-server `
+  -m Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf `
+  -t 14 -tb 14 -ngl 0 -fa on `
+  -c 131072 -np 1 `
+  -ctk q8_0 -ctv q8_0 -ictk q8_0 `
+  -dple `
+  --spec-type mtp:n_max=1,p_min=0.0 `
+  --temp 1 --top-p 0.95 --top-k 20 --min-p 0 `
+  --presence-penalty 0 --repeat-penalty 1 `
+  --reasoning-effort high `
+  --jinja `
+  --host 127.0.0.1 --port 9931
+```
+
+原版llama.cpp启动命令：
 
 ```bash
 llama-b12977-bin-win-vulkan-x64/llama-server `

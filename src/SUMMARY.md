@@ -13,3 +13,4 @@
 - [sklearn](./sklearn.md)
 - [rust](./rust.md)
 - [markitdown](./markitdown.md)
+- [git](./git.md)

@@ -12,3 +12,6 @@ uv.lock
 __pycache__/
 refer/
 target/
+ik_llama.cpp-main/
+llama-server-windows-x64-avx512/
+llama.log
