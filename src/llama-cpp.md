@@ -26,15 +26,18 @@ ik-llama.cpp启动命令：
 ```bash
 llama-server-windows-x64-avx512\llama-server `
   -m Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf `
-  -t 14 -tb 14 -ngl 0 -fa on `
+  -t 8 -tb 8 -ngl 0 -fa on `
   -c 131072 -np 1 `
   -ctk q8_0 -ctv q8_0 -ictk q8_0 `
-  -dple `
+  -dple -rtr -muge `
+  -ub 1024 `
+  -cram 512 -ctx-ckpt 4 `
   --spec-type mtp:n_max=1,p_min=0.0 `
+  --samplers "top_k;top_p;temperature" `
   --temp 1 --top-p 0.95 --top-k 20 --min-p 0 `
   --presence-penalty 0 --repeat-penalty 1 `
   --reasoning-effort high `
-  --jinja `
+  --jinja --no-warmup `
   --host 127.0.0.1 --port 9931
 ```
 
