@@ -14,3 +14,4 @@
 - [rust](./rust.md)
 - [markitdown](./markitdown.md)
 - [git](./git.md)
+- [go](./go.md)
