@@ -1,4 +1,6 @@
-# pi-sdk
+---
+title: pi-sdk
+---
 
 ## 在终端中使用pi
 

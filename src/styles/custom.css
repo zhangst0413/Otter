@@ -1,0 +1,11 @@
+/* 首页 Hero 图片：原图宽度为 280px，限制显示尺寸避免放大模糊 */
+.hero > img {
+	width: min(60%, 9rem);
+	height: auto;
+}
+
+@media (min-width: 50rem) {
+	.hero > img {
+		width: 9rem;
+	}
+}

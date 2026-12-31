@@ -1,3 +1,7 @@
+---
+title: sd-cpp
+---
+
 ## qwen-image-2.1-turbo
 
 模型下载链接：

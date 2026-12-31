@@ -1,3 +1,7 @@
+---
+title: python
+---
+
 ## uv 
 
 安装uv：`pip install uv`

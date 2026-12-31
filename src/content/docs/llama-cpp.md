@@ -1,4 +1,6 @@
-# llama-cpp
+---
+title: llama-cpp
+---
 
 先在 [llama.cpp 官方预构建页面](https://github.com/ggml-org/llama.cpp/releases)下载预编译文件。windows核显可下载`Windows x64 (Vulkan)`文件；cuda等环境比较特殊的，需要下载`Windows x64 (CUDA 13) - CUDA 13.5 DLLs`两个文件，并将cuda dll解压放到前者的文件夹下
 

@@ -1,3 +1,7 @@
+---
+title: pyautogui
+---
+
 ## 自动化操作计算器
 
 ```py

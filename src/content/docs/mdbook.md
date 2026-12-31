@@ -1,4 +1,6 @@
-# mdbook
+---
+title: mdbook
+---
 
 [mdbook](https://rust-lang.github.io/mdBook/index.html)是rust官方出品的类gitbook项目，它可以从 Markdown 文件创建书籍
 

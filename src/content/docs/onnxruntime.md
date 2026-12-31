@@ -1,3 +1,7 @@
+---
+title: onnxruntime
+---
+
 ## dinov3图片向量模型
 
 ```py

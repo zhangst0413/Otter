@@ -1,9 +1,9 @@
 <p align="center">
   <picture>
     <source
-      srcset="src/images/Otter_logo-280.webp 280w"
+      srcset="src/assets/Otter_logo-280.webp 280w"
       sizes="140px" type="image/webp">
-    <img src="src/images/Otter_logo-280.webp" alt="Otter logo" width="140" height="150">
+    <img src="src/assets/Otter_logo-280.webp" alt="Otter logo" width="140" height="150">
   </picture>
 </p>
 
@@ -29,8 +29,15 @@
 
 ## 官网的启动与构建
 
-启动：`mdbook serve --open`
+本项目使用 [Astro Starlight](https://starlight.astro.build/) 构建。
 
-构建：`mdbook build`，然后将 book 目录下的文件部署即可
+安装依赖：`npm install`
+
+启动：`npm run dev`
+
+构建：`npm run build`，构建产物在 `dist` 目录
+
+预览：`npm run preview`
+
 （GitHub Actions 会自动构建并部署，见 `.github/workflows/deploy.yml`。）
 

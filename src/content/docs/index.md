@@ -1,0 +1,28 @@
+---
+title: Otter
+description: Otter 是一个 AI 知识汇总项目
+template: splash
+hero:
+  title: Otter
+  tagline: Otter 是一个 AI 知识汇总项目
+  image:
+    alt: Otter logo
+    file: ../../assets/Otter_logo-280.webp
+  actions:
+    - text: 官网
+      link: https://zhangst0413.github.io/Otter/
+      icon: external
+    - text: B 站
+      link: https://space.bilibili.com/28606893
+      icon: external
+      variant: minimal
+---
+
+## 官方链接
+
+页首 logo 下方的两个小图标是官方入口，点击即可访问：
+
+| 图标 | 含义 | 链接 |
+| --- | --- | --- |
+| 🌐 | **官网**：也就是本站，内容最全、持续更新 | <https://zhangst0413.github.io/Otter/> |
+| 📺 | **B 站**：视频教程与项目更新动态 | <https://space.bilibili.com/28606893> |
